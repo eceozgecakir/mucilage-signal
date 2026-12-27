@@ -19,7 +19,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from risk_model import level, mucilage_index, vibrio_risk
+from risk_model import mucilage_conditions, mucilage_index, vibrio_risk
 
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -37,7 +37,7 @@ POINTS = [
     {"id": "gemlik", "name": "Gemlik", "lat": 40.42, "lon": 29.08},
     {"id": "mudanya", "name": "Mudanya", "lat": 40.40, "lon": 28.85},
     {"id": "bandirma", "name": "Bandırma", "lat": 40.40, "lon": 27.95},
-    {"id": "erdek", "name": "Erdek", "lat": 40.42, "lon": 27.75},
+    {"id": "erdek", "name": "Erdek", "lat": 40.48, "lon": 27.70},
     {"id": "marmara_island", "name": "Marmara Island", "lat": 40.60, "lon": 27.60},
     {"id": "tekirdag", "name": "Tekirdağ", "lat": 40.95, "lon": 27.55},
     {"id": "silivri", "name": "Silivri", "lat": 41.05, "lon": 28.25},
@@ -97,15 +97,18 @@ def doy(day):
 def build():
     clim_all = json.loads((DATA_DIR / "sst_climatology.json").read_text())
     bias_all = json.loads((DATA_DIR / "om_bias.json").read_text())
+    chl_path = DATA_DIR / "chl.json"  # monthly, refreshed by fetch_chl.py
+    chl_all = json.loads(chl_path.read_text()) if chl_path.exists() else {"points": {}}
     today = date.today().isoformat()
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "today": today, "points": []}
+           "today": today, "chl_month": chl_all.get("month"), "points": []}
     for p in POINTS:
         print(f"Fetching {p['name']}...")
         clim, bias = clim_all[p["id"]], bias_all[p["id"]]
         sst = {d: round(v - bias, 2) for d, v in fetch_sst(p).items()}
         anom = {d: round(v - clim[doy(d)], 2) for d, v in sst.items()}
         weather = fetch_weather(p)
+        chl = chl_all["points"].get(p["id"])
         days = []
         for day in sorted(d for d in sst if d >= today):
             m = mucilage_index(day, sst, anom, weather)
@@ -117,11 +120,10 @@ def build():
                 "rain": weather.get(day, {}).get("rain"),
                 "air_max": weather.get(day, {}).get("air_max"),
                 "vibrio": vibrio_risk(sst[day]),
-                "mucilage_score": m["score"] if m else None,
-                "mucilage": level(m["score"]) if m else None,
                 "mucilage_factors": m["factors"] if m else None,
+                "mucilage_conditions": mucilage_conditions(m["factors"], chl) if m else None,
             })
-        out["points"].append({**p, "days": days})
+        out["points"].append({**p, "chl": chl, "days": days})
 
     path = DATA_DIR / "risk.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2))
@@ -133,5 +135,6 @@ if __name__ == "__main__":
     result = build()
     for p in result["points"]:
         t = p["days"][0] if p["days"] else {}
+        c = t.get("mucilage_conditions") or {}
         print(f"{p['name']:<16} SST {t.get('sst')}°C (normal {t.get('sst_normal')}) "
-              f"| mucilage {t.get('mucilage_score')} {t.get('mucilage')} | vibrio {t.get('vibrio')}")
+              f"| mucilage conditions {c.get('overall')} {c.get('factors')} | vibrio {t.get('vibrio')}")

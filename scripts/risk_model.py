@@ -67,6 +67,33 @@ def mucilage_index(day, sst_by_day, anom_by_day, weather_by_day):
     }
 
 
+def mucilage_conditions(factors, chl=None):
+    """Mucilage Conditions Card: which known drivers are present right now.
+
+    Information, not a forecast: our 2000-2026 backtest showed these drivers do not
+    predict outbreaks on their own (the missing driver is wastewater nutrient load).
+    Each factor is "on" (favours mucilage), "watch" (slightly) or "off".
+    """
+    def status(value, watch, on):
+        if value is None:
+            return None
+        return "on" if value >= on else "watch" if value >= watch else "off"
+
+    cards = {
+        "warm_week": status(factors["sst_anomaly_7d_c"], 0.5, 1.0),
+        "warm_season": status(factors["sst_anomaly_90d_c"], 0.5, 1.0),
+        "calm_water": status(factors["calm_days_of_7"], 3, 5),
+        "runoff": status(factors["rain_14d_mm"], 20, 40),
+        "chlorophyll": status(chl["ratio"], 1.2, 1.5) if chl else None,
+    }
+    known = [v for v in cards.values() if v is not None]
+    points = sum(2 if v == "on" else 1 if v == "watch" else 0 for v in known)
+    # Cold water slows the algae behind mucilage, whatever the other factors say.
+    cold = factors["season_factor"] < 0.5
+    overall = "low" if cold or points <= 2 else "elevated" if points <= 5 else "high"
+    return {"factors": cards, "overall": overall, "cold_water": cold}
+
+
 def vibrio_risk(sst):
     """Vibrio risk from SST.
 

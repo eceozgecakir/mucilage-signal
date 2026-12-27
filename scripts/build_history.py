@@ -59,7 +59,7 @@ def climatology(series):
 
 def fetch_archive_weather(point, start, end):
     """Daily ERA5 weather, cached in data/cache/ (26 years is heavy for the free API)."""
-    cache = CACHE_DIR / f"weather_{point['id']}_{start}_{end}.json"
+    cache = CACHE_DIR / f"weather_{point['id']}_{point['lat']}_{point['lon']}_{start}_{end}.json"
     if cache.exists():
         data = json.loads(cache.read_text())
     else:

@@ -1,0 +1,60 @@
+{
+  "points": {
+    "moda": {
+      "chl": 2.67,
+      "normal": 3.87,
+      "ratio": 0.69
+    },
+    "tuzla": {
+      "chl": 3.19,
+      "normal": 6.79,
+      "ratio": 0.47
+    },
+    "izmit": {
+      "chl": 6.77,
+      "normal": 8.03,
+      "ratio": 0.84
+    },
+    "yalova": {
+      "chl": 3.89,
+      "normal": 4.99,
+      "ratio": 0.78
+    },
+    "gemlik": {
+      "chl": 3.62,
+      "normal": 5.34,
+      "ratio": 0.68
+    },
+    "mudanya": {
+      "chl": 3.09,
+      "normal": 3.99,
+      "ratio": 0.77
+    },
+    "bandirma": {
+      "chl": 3.68,
+      "normal": 4.11,
+      "ratio": 0.89
+    },
+    "erdek": {
+      "chl": 2.87,
+      "normal": 2.0,
+      "ratio": 1.44
+    },
+    "marmara_island": {
+      "chl": 2.7,
+      "normal": 2.44,
+      "ratio": 1.11
+    },
+    "tekirdag": {
+      "chl": 2.03,
+      "normal": 2.14,
+      "ratio": 0.95
+    },
+    "silivri": {
+      "chl": 3.03,
+      "normal": 2.58,
+      "ratio": 1.17
+    }
+  },
+  "month": "2026-11"
+}

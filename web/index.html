@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mucilage Signal</title>
+  <meta name="description" content="Daily Vibrio and mucilage health information for sea lovers on the Sea of Marmara.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌊</span>
+      <div>
+        <h1>Mucilage Signal</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="tr">TR</button>
+    </div>
+  </header>
+
+  <section class="profiles">
+    <h2 data-i18n="whoAreYou"></h2>
+    <div class="chips" id="profiles"></div>
+  </section>
+
+  <main class="layout">
+    <section class="map-card">
+      <div class="map-head">
+        <div class="toggle" role="group">
+          <button data-layer="vibrio" data-i18n="layerVibrio"></button>
+          <button data-layer="mucilage" data-i18n="layerMucilage"></button>
+        </div>
+        <span class="updated" id="updated"></span>
+      </div>
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="place" id="place"></h2>
+
+      <article class="card" id="vibrio-card">
+        <header>
+          <h3 data-i18n="vibrioTitle"></h3>
+          <span class="badge" id="vibrio-badge"></span>
+        </header>
+        <p class="sst" id="sst-line"></p>
+        <p class="advice" id="vibrio-advice"></p>
+        <div class="strip" id="forecast"></div>
+        <details>
+          <summary data-i18n="whatIsVibrio"></summary>
+          <p data-i18n="vibrioExplain"></p>
+        </details>
+      </article>
+
+      <article class="card" id="mucilage-card">
+        <header>
+          <h3 data-i18n="mucilageTitle"></h3>
+          <span class="badge" id="mucilage-badge"></span>
+        </header>
+        <p class="note" data-i18n="notForecast"></p>
+        <ul class="factors" id="factors"></ul>
+        <p class="cold" id="cold-note" data-i18n="coldWater"></p>
+        <p class="advice" id="mucilage-advice"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="sources"></p>
+    <p data-i18n="disclaimer"></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
