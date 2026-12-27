@@ -98,9 +98,10 @@ def clip01(x):
 def vibrio_risk(sst):
     """Vibrio risk from SST.
 
-    Vibrio thrive in warm (> ~20 °C), brackish water. The Marmara surface layer
-    is brackish (~22 PSU) all year, so SST is the deciding factor here.
-    TODO: verify thresholds against the ECDC Vibrio Map Viewer method.
+    ECDC's Vibrio Map Viewer flags water as suitable for Vibrio when
+    SST >= 18 °C and salinity < 26 PSU (Baker-Austin et al. 2013; Semenza et al. 2017).
+    The Marmara surface layer is brackish (~22 PSU) all year, so SST decides.
+    Bands above 18 °C are our own, since risk keeps rising with temperature.
     """
     if sst is None:
         return None
