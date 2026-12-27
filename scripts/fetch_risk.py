@@ -1,26 +1,32 @@
-"""Fetch Sea of Marmara conditions and compute Mucilage + Vibrio risk.
+"""Fetch Sea of Marmara conditions and compute today's Mucilage + Vibrio risk.
 
 Writes data/risk.json, which the web app reads.
 Standard library only, so it runs on any Python 3.9+ (including GitHub Actions).
 
 Data sources (free, no API key):
-  - Open-Meteo Marine API  -> sea surface temperature (SST)
+  - Open-Meteo Marine API  -> sea surface temperature (SST), past 92 days + 7-day forecast
   - Open-Meteo Weather API -> wind, rain, air temperature
+SST is shifted by a per-point bias (data/om_bias.json) so it matches the Copernicus
+OSTIA normals in data/sst_climatology.json, both made by build_history.py.
 """
 
 import json
 import statistics
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+
+from risk_model import level, mucilage_index, vibrio_risk
 
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 TZ = "Europe/Istanbul"
-PAST_DAYS = 7
+PAST_DAYS = 92  # the index looks back 90 days (winter memory)
 FORECAST_DAYS = 7
-BASELINE_YEARS = [2023, 2024, 2025]  # years with SST history in Open-Meteo
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 # Coastal points around the Sea of Marmara (coordinates sit on water grid cells).
 POINTS = [
@@ -38,10 +44,18 @@ POINTS = [
 ]
 
 
-def get_json(url, params):
+def get_json(url, params, retries=5):
+    """GET JSON, waiting and retrying when Open-Meteo rate-limits us (HTTP 429)."""
     query = urllib.parse.urlencode(params)
-    with urllib.request.urlopen(f"{url}?{query}", timeout=30) as resp:
-        return json.load(resp)
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(f"{url}?{query}", timeout=60) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == retries - 1:
+                raise
+            print("  rate limited, waiting 65 s...")
+            time.sleep(65)
 
 
 def daily_mean(times, values):
@@ -62,21 +76,6 @@ def fetch_sst(point):
     return daily_mean(data["hourly"]["time"], data["hourly"]["sea_surface_temperature"])
 
 
-def fetch_baseline_sst(point, today):
-    """Mean SST for the same ±3-day window in previous years (a rough 'normal')."""
-    values = []
-    for year in BASELINE_YEARS:
-        center = today.replace(year=year)
-        data = get_json(MARINE_URL, {
-            "latitude": point["lat"], "longitude": point["lon"],
-            "hourly": "sea_surface_temperature", "timezone": TZ,
-            "start_date": (center - timedelta(days=3)).isoformat(),
-            "end_date": (center + timedelta(days=3)).isoformat(),
-        })
-        values += [v for v in data["hourly"]["sea_surface_temperature"] if v is not None]
-    return round(statistics.mean(values), 2) if values else None
-
-
 def fetch_weather(point):
     data = get_json(WEATHER_URL, {
         "latitude": point["lat"], "longitude": point["lon"],
@@ -91,93 +90,29 @@ def fetch_weather(point):
     }
 
 
-def clip01(x):
-    return max(0.0, min(1.0, x))
-
-
-def vibrio_risk(sst):
-    """Vibrio risk from SST.
-
-    ECDC's Vibrio Map Viewer flags water as suitable for Vibrio when
-    SST >= 18 °C and salinity < 26 PSU (Baker-Austin et al. 2013; Semenza et al. 2017).
-    The Marmara surface layer is brackish (~22 PSU) all year, so SST decides.
-    Bands above 18 °C are our own, since risk keeps rising with temperature.
-    """
-    if sst is None:
-        return None
-    if sst < 18:
-        return "low"
-    if sst < 20:
-        return "moderate"
-    if sst < 24:
-        return "high"
-    return "very_high"
-
-
-def mucilage_index(day, sst_by_day, weather_by_day, baseline):
-    """Mucilage risk score 0-100 for one day (preliminary weights).
-
-    Factors linked to the 2021 Marmara outbreak:
-      - warmer-than-normal sea (SST anomaly)          weight 45
-      - calm, stagnant water (low wind, prior 7 days) weight 30
-      - nutrient run-off from rain (prior 7 days)     weight 25
-    Multiplied by a seasonal factor: mucilage needs water above ~10 °C.
-    """
-    sst = sst_by_day.get(day)
-    if sst is None or baseline is None:
-        return None
-    d = date.fromisoformat(day)
-    window = [(d - timedelta(days=i)).isoformat() for i in range(7)]
-    winds = [weather_by_day[w]["wind_max"] for w in window if w in weather_by_day]
-    rains = [weather_by_day[w]["rain"] or 0 for w in window if w in weather_by_day]
-
-    anomaly = sst - baseline
-    anomaly_score = clip01(anomaly / 2.0)                        # +2 °C -> max
-    calm_score = sum(1 for w in winds if w < 15) / len(winds) if winds else 0  # km/h
-    rain_score = clip01(sum(rains) / 40.0)                       # 40 mm / week -> max
-    season = clip01((sst - 10) / 6.0)                            # 10 °C -> 0, 16 °C -> 1
-
-    raw = 45 * anomaly_score + 30 * calm_score + 25 * rain_score
-    return {
-        "score": round(raw * season),
-        "factors": {
-            "sst_anomaly_c": round(anomaly, 2),
-            "calm_days_of_7": sum(1 for w in winds if w < 15),
-            "rain_7d_mm": round(sum(rains), 1),
-            "season_factor": round(season, 2),
-        },
-    }
-
-
-def level(score):
-    if score is None:
-        return None
-    if score < 25:
-        return "low"
-    if score < 50:
-        return "moderate"
-    if score < 75:
-        return "high"
-    return "very_high"
+def doy(day):
+    return str(date.fromisoformat(day).timetuple().tm_yday)
 
 
 def build():
-    today = date.today()
+    clim_all = json.loads((DATA_DIR / "sst_climatology.json").read_text())
+    bias_all = json.loads((DATA_DIR / "om_bias.json").read_text())
+    today = date.today().isoformat()
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "today": today.isoformat(), "points": []}
+           "today": today, "points": []}
     for p in POINTS:
         print(f"Fetching {p['name']}...")
-        sst = fetch_sst(p)
+        clim, bias = clim_all[p["id"]], bias_all[p["id"]]
+        sst = {d: round(v - bias, 2) for d, v in fetch_sst(p).items()}
+        anom = {d: round(v - clim[doy(d)], 2) for d, v in sst.items()}
         weather = fetch_weather(p)
-        baseline = fetch_baseline_sst(p, today)
         days = []
-        for day in sorted(sst):
-            if day < today.isoformat():
-                continue
-            m = mucilage_index(day, sst, weather, baseline)
+        for day in sorted(d for d in sst if d >= today):
+            m = mucilage_index(day, sst, anom, weather)
             days.append({
                 "date": day,
                 "sst": sst[day],
+                "sst_normal": clim[doy(day)],
                 "wind_max": weather.get(day, {}).get("wind_max"),
                 "rain": weather.get(day, {}).get("rain"),
                 "air_max": weather.get(day, {}).get("air_max"),
@@ -186,9 +121,9 @@ def build():
                 "mucilage": level(m["score"]) if m else None,
                 "mucilage_factors": m["factors"] if m else None,
             })
-        out["points"].append({**p, "sst_baseline": baseline, "days": days})
+        out["points"].append({**p, "days": days})
 
-    path = Path(__file__).resolve().parent.parent / "data" / "risk.json"
+    path = DATA_DIR / "risk.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print(f"Wrote {path}")
     return out
@@ -198,5 +133,5 @@ if __name__ == "__main__":
     result = build()
     for p in result["points"]:
         t = p["days"][0] if p["days"] else {}
-        print(f"{p['name']:<16} SST {t.get('sst')}°C (normal {p['sst_baseline']}) "
+        print(f"{p['name']:<16} SST {t.get('sst')}°C (normal {t.get('sst_normal')}) "
               f"| mucilage {t.get('mucilage_score')} {t.get('mucilage')} | vibrio {t.get('vibrio')}")
