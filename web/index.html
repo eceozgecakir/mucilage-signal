@@ -30,6 +30,19 @@
     <div class="chips" id="profiles"></div>
   </section>
 
+  <section class="modebar">
+    <div class="toggle" role="group">
+      <button data-mode="live" data-i18n="modeLive"></button>
+      <button data-mode="history" data-i18n="modeHistory"></button>
+    </div>
+    <div class="history-controls" id="history-controls" hidden>
+      <label><span data-i18n="pickDate"></span>
+        <input type="date" id="hist-date" min="2000-01-01" max="2026-06-30">
+      </label>
+      <div class="events" id="events"></div>
+    </div>
+  </section>
+
   <main class="layout">
     <section class="map-card">
       <div class="map-head">
@@ -70,6 +83,15 @@
         <p class="cold" id="cold-note" data-i18n="coldWater"></p>
         <p class="advice" id="mucilage-advice"></p>
       </article>
+    </section>
+
+    <section class="card year-card" id="year-card" hidden>
+      <header>
+        <h3 id="year-title"></h3>
+        <div class="chart-legend" id="chart-legend"></div>
+      </header>
+      <svg id="chart" viewBox="0 0 800 240" preserveAspectRatio="none" role="img"></svg>
+      <p class="note" data-i18n="chartHint"></p>
     </section>
   </main>
 

@@ -72,6 +72,19 @@ const I18N = {
       },
     },
     weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    modeLive: "📡 Live",
+    modeHistory: "🕰️ Time machine",
+    pickDate: "Date",
+    events: {
+      "2021-05-10": "Mucilage crisis · May 2021",
+      "2007-12-15": "Mucilage · Dec 2007",
+      "2024-07-20": "Heatwave · Jul 2024",
+    },
+    historical: "Historical data",
+    yearTitle: "Year at a glance",
+    chartSst: "Sea temperature", chartNormal: "Normal", chartVibrio: "Vibrio threshold 18 °C",
+    chartMucilage: "Mucilage drivers",
+    chartHint: "Click the chart to jump to a day. Bottom band: mucilage drivers (yellow = some, red = many).",
   },
 
   tr: {
@@ -146,5 +159,18 @@ const I18N = {
       },
     },
     weekday: ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"],
+    modeLive: "📡 Canlı",
+    modeHistory: "🕰️ Zaman makinesi",
+    pickDate: "Tarih",
+    events: {
+      "2021-05-10": "Müsilaj krizi · Mayıs 2021",
+      "2007-12-15": "Müsilaj · Aralık 2007",
+      "2024-07-20": "Sıcak hava dalgası · Temmuz 2024",
+    },
+    historical: "Geçmiş veri",
+    yearTitle: "Yıla genel bakış",
+    chartSst: "Deniz sıcaklığı", chartNormal: "Normal", chartVibrio: "Vibrio eşiği 18 °C",
+    chartMucilage: "Müsilaj etkenleri",
+    chartHint: "Bir güne gitmek için grafiğe tıkla. Alttaki şerit: müsilaj etkenleri (sarı = bazı, kırmızı = çok).",
   },
 };

@@ -40,10 +40,13 @@ def main():
         minimum_longitude=26.9, maximum_longitude=30.0,
     )
     out = {"points": {}}
+    history = {}  # {point id: {"YYYY-MM": ratio to normal}} for the timeline
     for p in POINTS:
         s = point_series(ds, p)
         base = s[(s.index.year >= CLIM_YEARS[0]) & (s.index.year <= CLIM_YEARS[1])]
         normal_by_month = base.groupby(base.index.month).median()
+        history[p["id"]] = {m.strftime("%Y-%m"): round(float(v / normal_by_month[m.month]), 2)
+                            for m, v in s.items()}
         last_month, chl = s.index[-1], float(s.iloc[-1])
         normal = float(normal_by_month[last_month.month])
         out["month"] = last_month.strftime("%Y-%m")
@@ -54,6 +57,7 @@ def main():
         }
         print(f"{p['name']:<16} {last_month:%Y-%m}  CHL {chl:.2f} (normal {normal:.2f})")
     (DATA_DIR / "chl.json").write_text(json.dumps(out, indent=2))
+    (DATA_DIR / "chl_history.json").write_text(json.dumps(history, separators=(",", ":")))
 
 
 if __name__ == "__main__":

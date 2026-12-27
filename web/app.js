@@ -1,16 +1,28 @@
-// Mucilage Signal web app: reads data/risk.json and renders map + cards.
+// Mucilage Signal web app: renders the map and cards from live data
+// (data/risk.json) or, in time-machine mode, from yearly files (data/history/<year>.json).
 const DATA_URL = "../data/risk.json";
+const HISTORY_URL = year => `../data/history/${year}.json`;
+const HISTORY_MIN = "2000-01-01", HISTORY_MAX = "2026-06-30";
 const VIBRIO_COLORS = { low: "#2a9d8f", moderate: "#e9c46a", high: "#f4a261", very_high: "#e76f51" };
 const MUCILAGE_COLORS = { low: "#2a9d8f", elevated: "#e9c46a", high: "#e76f51" };
 const STATUS_ICON = { on: "●", watch: "◐", off: "○" };
+// Decoding tables for the compact history format (see scripts/build_timeline.py).
+const VIBRIO_LEVELS = ["low", "moderate", "high", "very_high"];
+const OVERALL_LEVELS = ["low", "elevated", "high"];
+const FACTOR_ORDER = ["warm_week", "warm_season", "calm_water", "runoff", "chlorophyll"];
+const STATUS_FROM_CODE = { 0: "off", 1: "watch", 2: "on", "-": null };
 
 const state = {
   lang: localGet("lang") || (navigator.language.startsWith("tr") ? "tr" : "en"),
   profile: localGet("profile") || "swimmer",
   layer: "vibrio",
+  mode: "live",
+  histDate: "2021-05-10",
   pointId: "moda",
-  data: null,
+  live: null,   // risk.json
+  data: null,   // what is on screen: live data or a history snapshot, same shape
 };
+const yearCache = {};
 let map, markers = {};
 
 function localGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
@@ -19,12 +31,75 @@ const t = () => I18N[state.lang];
 const point = () => state.data.points.find(p => p.id === state.pointId);
 // "very_high" uses the "high" advice text.
 const adviceLevel = lvl => (lvl === "very_high" ? "high" : lvl);
+const locale = () => (state.lang === "tr" ? "tr-TR" : "en-GB");
+
+function addDays(iso, n) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+const dayIndex = (iso, year) => Math.round((new Date(iso + "T12:00:00Z") - new Date(`${year}-01-01T12:00:00Z`)) / 864e5);
+
+/* ---------- History data ---------- */
+
+async function loadYear(year) {
+  if (!yearCache[year]) yearCache[year] = fetch(HISTORY_URL(year)).then(r => r.json());
+  return yearCache[year];
+}
+
+function decodeDay(cols, i, iso) {
+  if (cols.sst[i] == null) return null;
+  const codes = cols.f[i];
+  const factors = {};
+  FACTOR_ORDER.forEach((k, j) => { factors[k] = STATUS_FROM_CODE[codes[j]]; });
+  return {
+    date: iso,
+    sst: cols.sst[i],
+    sst_normal: cols.normal[i],
+    vibrio: VIBRIO_LEVELS[cols.vib[i]],
+    chl_ratio: cols.chl[i],
+    mucilage_factors: {
+      sst_anomaly_7d_c: cols.a7[i], sst_anomaly_90d_c: cols.a90[i],
+      calm_days_of_7: cols.calm[i], rain_14d_mm: cols.rain[i],
+    },
+    mucilage_conditions: { factors, overall: OVERALL_LEVELS[cols.o[i]], cold_water: !!cols.cold[i] },
+  };
+}
+
+// A snapshot shaped like risk.json: the chosen day plus the next 6 days per point.
+async function historySnapshot(iso) {
+  const years = [...new Set([0, 6].map(n => addDays(iso, n).slice(0, 4)))]
+    .filter(y => y <= HISTORY_MAX.slice(0, 4));
+  const files = Object.fromEntries(await Promise.all(years.map(async y => [y, await loadYear(y)])));
+  const points = state.live.points.map(p => {
+    const days = [];
+    for (let n = 0; n < 7; n++) {
+      const d = addDays(iso, n);
+      const file = files[d.slice(0, 4)];
+      const cols = file?.points[p.id];
+      const day = cols && decodeDay(cols, dayIndex(d, file.year), d);
+      if (day) days.push(day);
+    }
+    return { id: p.id, name: p.name, lat: p.lat, lon: p.lon,
+             chl: days[0]?.chl_ratio != null ? { ratio: days[0].chl_ratio } : null, days };
+  });
+  return { generated_at: null, points };
+}
+
+async function showHistory(iso) {
+  state.histDate = iso;
+  state.data = await historySnapshot(iso);
+  render();
+}
+
+/* ---------- Rendering ---------- */
 
 function renderStatic() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t()[el.dataset.i18n]; });
   document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === state.lang));
   document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === state.layer));
+  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === state.mode));
 
   const chips = document.getElementById("profiles");
   chips.innerHTML = "";
@@ -35,10 +110,25 @@ function renderStatic() {
     b.onclick = () => { state.profile = id; localSet("profile", id); render(); };
     chips.appendChild(b);
   });
+
+  const history = state.mode === "history";
+  document.getElementById("history-controls").hidden = !history;
+  document.getElementById("year-card").hidden = !history;
+  document.getElementById("hist-date").value = state.histDate;
+  const events = document.getElementById("events");
+  events.innerHTML = "";
+  Object.entries(t().events).forEach(([iso, label]) => {
+    const b = document.createElement("button");
+    b.className = "chip small" + (history && iso === state.histDate ? " on" : "");
+    b.textContent = label;
+    b.onclick = () => showHistory(iso);
+    events.appendChild(b);
+  });
 }
 
 function markerColor(p) {
   const today = p.days[0];
+  if (!today) return "#999";
   if (state.layer === "vibrio") return VIBRIO_COLORS[today.vibrio];
   return MUCILAGE_COLORS[today.mucilage_conditions?.overall] || "#999";
 }
@@ -119,26 +209,99 @@ function renderMucilage(p) {
   document.getElementById("mucilage-advice").textContent = t().mucilageAdvice[state.profile][c.overall];
 }
 
+// Year chart: SST vs normal, 18 °C Vibrio line, mucilage-driver band, marker on chosen day.
+async function renderYearChart() {
+  const year = state.histDate.slice(0, 4);
+  const file = await loadYear(year);
+  const cols = file.points[state.pointId];
+  const W = 800, H = 240, top = 10, bottom = 200, left = 34, right = 792;
+  const n = cols.sst.length;
+  const vals = cols.sst.concat(cols.normal).filter(v => v != null);
+  const lo = Math.floor(Math.min(...vals, 8)), hi = Math.ceil(Math.max(...vals, 26));
+  const x = i => left + (i / (n - 1)) * (right - left);
+  const y = v => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
+  const line = arr => arr.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`))
+    .filter(Boolean).join(" ");
+
+  const grid = [];
+  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) {
+    grid.push(`<line x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" class="grid"/>` +
+              `<text x="${left - 6}" y="${y(v) + 4}" class="axis" text-anchor="end">${v}°</text>`);
+  }
+  const months = [];
+  for (let m = 0; m < 12; m++) {
+    const i = dayIndex(`${year}-${String(m + 1).padStart(2, "0")}-01`, year);
+    const label = new Date(Date.UTC(year, m, 15)).toLocaleString(locale(), { month: "short" });
+    months.push(`<text x="${x(i) + 4}" y="${H - 6}" class="axis">${label}</text>`);
+  }
+  const band = cols.o.map((o, i) => (o > 0
+    ? `<rect x="${x(i)}" y="${bottom + 6}" width="${(right - left) / n + 0.5}" height="12" fill="${MUCILAGE_COLORS[OVERALL_LEVELS[o]]}"/>`
+    : "")).join("");
+  const sel = dayIndex(state.histDate, year);
+
+  const svg = document.getElementById("chart");
+  svg.innerHTML = `
+    ${grid.join("")}
+    <line x1="${left}" x2="${right}" y1="${y(18)}" y2="${y(18)}" class="vibrio-line"/>
+    <polyline points="${line(cols.normal)}" class="normal-line"/>
+    <polyline points="${line(cols.sst)}" class="sst-line"/>
+    <rect x="${left}" y="${bottom + 6}" width="${right - left}" height="12" class="band-bg"/>
+    ${band}
+    ${months.join("")}
+    <line x1="${x(sel)}" x2="${x(sel)}" y1="${top}" y2="${bottom + 18}" class="marker"/>`;
+  svg.onclick = e => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.round(((e.clientX - r.left) / r.width * W - left) / (right - left) * (n - 1));
+    const iso = addDays(`${year}-01-01`, Math.max(0, Math.min(n - 1, i)));
+    if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
+  };
+
+  const p = point();
+  document.getElementById("year-title").textContent = `${t().yearTitle}: ${p.name}, ${year}`;
+  document.getElementById("chart-legend").innerHTML =
+    `<span><i class="sw sst"></i>${t().chartSst}</span>` +
+    `<span><i class="sw normal"></i>${t().chartNormal}</span>` +
+    `<span><i class="sw vib"></i>${t().chartVibrio}</span>`;
+}
+
 function render() {
   renderStatic();
   renderMap();
   const p = point();
   document.getElementById("place").textContent = "📍 " + p.name;
-  const when = new Date(state.data.generated_at);
-  document.getElementById("updated").textContent =
-    `${t().updated}: ${when.toLocaleString(state.lang === "tr" ? "tr-TR" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
+  const updated = document.getElementById("updated");
+  if (state.mode === "live") {
+    const when = new Date(state.data.generated_at);
+    updated.textContent = `${t().updated}: ${when.toLocaleString(locale(), { dateStyle: "medium", timeStyle: "short" })}`;
+  } else {
+    const when = new Date(state.histDate + "T12:00");
+    updated.textContent = `${t().historical}: ${when.toLocaleDateString(locale(), { dateStyle: "long" })}`;
+  }
+  if (!p.days.length) return;
   renderVibrio(p);
   renderMucilage(p);
+  if (state.mode === "history") renderYearChart();
 }
+
+/* ---------- Events ---------- */
 
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
   state.lang = b.dataset.lang; localSet("lang", state.lang); render();
 });
 document.querySelectorAll("[data-layer]").forEach(b => b.onclick = () => { state.layer = b.dataset.layer; render(); });
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  state.mode = b.dataset.mode;
+  if (state.mode === "history") showHistory(state.histDate);
+  else { state.data = state.live; render(); }
+});
+document.getElementById("hist-date").onchange = e => {
+  const iso = e.target.value;
+  if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
+};
 
 fetch(DATA_URL)
   .then(r => r.json())
-  .then(data => { state.data = data; render(); })
+  .then(data => { state.live = state.data = data; render(); })
   .catch(err => {
     document.getElementById("place").textContent = "Could not load data.";
     console.error(err);
