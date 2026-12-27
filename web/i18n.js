@@ -2,8 +2,9 @@
 const I18N = {
   en: {
     tagline: "Sea of Marmara health signals, for sea lovers",
-    whoAreYou: "Who are you?",
-    profiles: { swimmer: "🏊 Swimmer", beach: "🏖️ Beach / municipality", fisher: "🎣 Fisher", seafood: "🍽️ Seafood lover" },
+    adviceTitle: "What should you do?",
+    profiles: { swimmer: "🏊 Swimmers", beach: "🏖️ Beaches & municipalities", fisher: "🎣 Fishers", seafood: "🍽️ Seafood lovers" },
+    mucilageShort: "Mucilage",
     layerVibrio: "Vibrio risk",
     layerMucilage: "Mucilage conditions",
     updated: "Updated",
@@ -85,12 +86,14 @@ const I18N = {
     chartSst: "Sea temperature", chartNormal: "Normal", chartVibrio: "Vibrio threshold 18 °C",
     chartMucilage: "Mucilage drivers",
     chartHint: "Click the chart to jump to a day. Bottom band: mucilage drivers (yellow = some, red = many).",
+    yearLabel: "Year",
   },
 
   tr: {
     tagline: "Deniz severler için Marmara sağlık sinyalleri",
-    whoAreYou: "Sen kimsin?",
-    profiles: { swimmer: "🏊 Yüzücü", beach: "🏖️ Plaj / belediye", fisher: "🎣 Balıkçı", seafood: "🍽️ Deniz ürünü sever" },
+    adviceTitle: "Kim ne yapmalı?",
+    profiles: { swimmer: "🏊 Yüzücüler", beach: "🏖️ Plajlar ve belediyeler", fisher: "🎣 Balıkçılar", seafood: "🍽️ Deniz ürünü severler" },
+    mucilageShort: "Müsilaj",
     layerVibrio: "Vibrio riski",
     layerMucilage: "Müsilaj koşulları",
     updated: "Güncelleme",
@@ -172,5 +175,6 @@ const I18N = {
     chartSst: "Deniz sıcaklığı", chartNormal: "Normal", chartVibrio: "Vibrio eşiği 18 °C",
     chartMucilage: "Müsilaj etkenleri",
     chartHint: "Bir güne gitmek için grafiğe tıkla. Alttaki şerit: müsilaj etkenleri (sarı = bazı, kırmızı = çok).",
+    yearLabel: "Yıl",
   },
 };

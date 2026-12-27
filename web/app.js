@@ -14,7 +14,6 @@ const STATUS_FROM_CODE = { 0: "off", 1: "watch", 2: "on", "-": null };
 
 const state = {
   lang: localGet("lang") || (navigator.language.startsWith("tr") ? "tr" : "en"),
-  profile: localGet("profile") || "swimmer",
   layer: "vibrio",
   mode: "live",
   histDate: "2021-05-10",
@@ -101,20 +100,14 @@ function renderStatic() {
   document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === state.layer));
   document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === state.mode));
 
-  const chips = document.getElementById("profiles");
-  chips.innerHTML = "";
-  Object.entries(t().profiles).forEach(([id, label]) => {
-    const b = document.createElement("button");
-    b.className = "chip" + (id === state.profile ? " on" : "");
-    b.textContent = label;
-    b.onclick = () => { state.profile = id; localSet("profile", id); render(); };
-    chips.appendChild(b);
-  });
-
   const history = state.mode === "history";
-  document.getElementById("history-controls").hidden = !history;
-  document.getElementById("year-card").hidden = !history;
+  document.getElementById("timeline").hidden = !history;
   document.getElementById("hist-date").value = state.histDate;
+  const yearSelect = document.getElementById("year-select");
+  if (!yearSelect.options.length) {
+    for (let y = +HISTORY_MIN.slice(0, 4); y <= +HISTORY_MAX.slice(0, 4); y++) yearSelect.add(new Option(y, y));
+  }
+  yearSelect.value = state.histDate.slice(0, 4);
   const events = document.getElementById("events");
   events.innerHTML = "";
   Object.entries(t().events).forEach(([iso, label]) => {
@@ -172,8 +165,6 @@ function renderVibrio(p) {
   document.getElementById("sst-line").innerHTML =
     `${t().sea} <b>${today.sst.toFixed(1)} °C</b> · ${t().normal} ${today.sst_normal.toFixed(1)} °C ` +
     `<span class="${diff >= 0 ? "warm" : "cool"}">(${diff >= 0 ? "+" : ""}${diff.toFixed(1)})</span>`;
-  document.getElementById("vibrio-advice").textContent =
-    t().vibrioAdvice[state.profile][adviceLevel(today.vibrio)];
 
   document.getElementById("forecast").innerHTML = p.days.slice(0, 7).map(d => {
     const wd = t().weekday[new Date(d.date + "T12:00").getDay()];
@@ -206,7 +197,19 @@ function renderMucilage(p) {
         <span class="st">${t().status[s]}</span>
       </li>`).join("");
   document.getElementById("cold-note").hidden = !c.cold_water;
-  document.getElementById("mucilage-advice").textContent = t().mucilageAdvice[state.profile][c.overall];
+}
+
+// One box per group: Vibrio advice always, mucilage advice when drivers are present.
+function renderAdvice(p) {
+  const today = p.days[0];
+  const vib = adviceLevel(today.vibrio);
+  const muc = today.mucilage_conditions.overall;
+  document.getElementById("advice").innerHTML = Object.entries(t().profiles).map(([id, label]) => `
+    <div class="advice-box">
+      <h4>${label}</h4>
+      <p><span class="dot" style="background:${VIBRIO_COLORS[today.vibrio]}"></span>${t().vibrioAdvice[id][vib]}</p>
+      ${muc !== "low" ? `<p><span class="dot" style="background:${MUCILAGE_COLORS[muc]}"></span><b>${t().mucilageShort}:</b> ${t().mucilageAdvice[id][muc]}</p>` : ""}
+    </div>`).join("");
 }
 
 // Year chart: SST vs normal, 18 °C Vibrio line, mucilage-driver band, marker on chosen day.
@@ -214,7 +217,7 @@ async function renderYearChart() {
   const year = state.histDate.slice(0, 4);
   const file = await loadYear(year);
   const cols = file.points[state.pointId];
-  const W = 800, H = 240, top = 10, bottom = 200, left = 34, right = 792;
+  const W = 800, H = 170, top = 8, bottom = 128, left = 34, right = 792;
   const n = cols.sst.length;
   const vals = cols.sst.concat(cols.normal).filter(v => v != null);
   const lo = Math.floor(Math.min(...vals, 8)), hi = Math.ceil(Math.max(...vals, 26));
@@ -242,6 +245,7 @@ async function renderYearChart() {
   const svg = document.getElementById("chart");
   svg.innerHTML = `
     ${grid.join("")}
+    <text x="${left + 8}" y="${top + 18}" class="year-mark">${year} · ${point().name}</text>
     <line x1="${left}" x2="${right}" y1="${y(18)}" y2="${y(18)}" class="vibrio-line"/>
     <polyline points="${line(cols.normal)}" class="normal-line"/>
     <polyline points="${line(cols.sst)}" class="sst-line"/>
@@ -256,8 +260,6 @@ async function renderYearChart() {
     if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
   };
 
-  const p = point();
-  document.getElementById("year-title").textContent = `${t().yearTitle}: ${p.name}, ${year}`;
   document.getElementById("chart-legend").innerHTML =
     `<span><i class="sw sst"></i>${t().chartSst}</span>` +
     `<span><i class="sw normal"></i>${t().chartNormal}</span>` +
@@ -280,6 +282,7 @@ function render() {
   if (!p.days.length) return;
   renderVibrio(p);
   renderMucilage(p);
+  renderAdvice(p);
   if (state.mode === "history") renderYearChart();
 }
 
@@ -298,6 +301,17 @@ document.getElementById("hist-date").onchange = e => {
   const iso = e.target.value;
   if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
 };
+
+// Changing the year keeps the same day and month (29 Feb -> 28 Feb, capped at the data range).
+function goToYear(year) {
+  let iso = `${year}${state.histDate.slice(4)}`;
+  if (iso.endsWith("02-29") && new Date(`${year}-02-29T12:00:00Z`).getUTCMonth() !== 1) iso = `${year}-02-28`;
+  iso = iso < HISTORY_MIN ? HISTORY_MIN : iso > HISTORY_MAX ? HISTORY_MAX : iso;
+  showHistory(iso);
+}
+document.getElementById("year-select").onchange = e => goToYear(e.target.value);
+document.getElementById("year-prev").onclick = () => goToYear(+state.histDate.slice(0, 4) - 1);
+document.getElementById("year-next").onclick = () => goToYear(+state.histDate.slice(0, 4) + 1);
 
 fetch(DATA_URL)
   .then(r => r.json())

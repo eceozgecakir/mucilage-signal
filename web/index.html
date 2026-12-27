@@ -19,32 +19,35 @@
         <p class="tagline" data-i18n="tagline"></p>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="en">EN</button>
-      <button data-lang="tr">TR</button>
+    <div class="top-controls">
+      <div class="toggle dark" role="group">
+        <button data-mode="live" data-i18n="modeLive"></button>
+        <button data-mode="history" data-i18n="modeHistory"></button>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en">EN</button>
+        <button data-lang="tr">TR</button>
+      </div>
     </div>
   </header>
 
-  <section class="profiles">
-    <h2 data-i18n="whoAreYou"></h2>
-    <div class="chips" id="profiles"></div>
-  </section>
-
-  <section class="modebar">
-    <div class="toggle" role="group">
-      <button data-mode="live" data-i18n="modeLive"></button>
-      <button data-mode="history" data-i18n="modeHistory"></button>
-    </div>
-    <div class="history-controls" id="history-controls" hidden>
-      <label><span data-i18n="pickDate"></span>
-        <input type="date" id="hist-date" min="2000-01-01" max="2026-06-30">
-      </label>
-      <div class="events" id="events"></div>
-    </div>
-  </section>
-
   <main class="layout">
-    <section class="map-card">
+    <section class="card timeline" id="timeline" hidden>
+      <div class="timeline-head">
+        <div class="year-nav">
+          <button id="year-prev" aria-label="Previous year">◀</button>
+          <select id="year-select" aria-label="Year"></select>
+          <button id="year-next" aria-label="Next year">▶</button>
+        </div>
+        <input type="date" id="hist-date" min="2000-01-01" max="2026-06-30" aria-label="Date">
+        <div class="events" id="events"></div>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+      <svg id="chart" viewBox="0 0 800 170" preserveAspectRatio="none" role="img"></svg>
+      <p class="hint" data-i18n="chartHint"></p>
+    </section>
+
+    <section class="card map-card">
       <div class="map-head">
         <div class="toggle" role="group">
           <button data-layer="vibrio" data-i18n="layerVibrio"></button>
@@ -56,7 +59,7 @@
       <div class="legend" id="legend"></div>
     </section>
 
-    <section class="panel">
+    <section class="side">
       <h2 class="place" id="place"></h2>
 
       <article class="card" id="vibrio-card">
@@ -65,7 +68,6 @@
           <span class="badge" id="vibrio-badge"></span>
         </header>
         <p class="sst" id="sst-line"></p>
-        <p class="advice" id="vibrio-advice"></p>
         <div class="strip" id="forecast"></div>
         <details>
           <summary data-i18n="whatIsVibrio"></summary>
@@ -78,20 +80,15 @@
           <h3 data-i18n="mucilageTitle"></h3>
           <span class="badge" id="mucilage-badge"></span>
         </header>
-        <p class="note" data-i18n="notForecast"></p>
         <ul class="factors" id="factors"></ul>
         <p class="cold" id="cold-note" data-i18n="coldWater"></p>
-        <p class="advice" id="mucilage-advice"></p>
+        <p class="note" data-i18n="notForecast"></p>
       </article>
     </section>
 
-    <section class="card year-card" id="year-card" hidden>
-      <header>
-        <h3 id="year-title"></h3>
-        <div class="chart-legend" id="chart-legend"></div>
-      </header>
-      <svg id="chart" viewBox="0 0 800 240" preserveAspectRatio="none" role="img"></svg>
-      <p class="note" data-i18n="chartHint"></p>
+    <section class="card advice-card">
+      <h3 data-i18n="adviceTitle"></h3>
+      <div class="advice-grid" id="advice"></div>
     </section>
   </main>
 
