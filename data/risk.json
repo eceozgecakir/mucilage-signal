@@ -1,0 +1,1337 @@
+{
+  "generated_at": "2026-12-27T19:25:08+00:00",
+  "today": "2026-12-27",
+  "points": [
+    {
+      "id": "moda",
+      "name": "Kadıköy / Moda",
+      "lat": 40.97,
+      "lon": 29.02,
+      "sst_baseline": 12.11,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 9.22,
+          "wind_max": 20.5,
+          "rain": 5.0,
+          "air_max": 7.4,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.89,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 13.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 9.15,
+          "wind_max": 19.4,
+          "rain": 6.0,
+          "air_max": 7.6,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.96,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 19.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 9.06,
+          "wind_max": 16.1,
+          "rain": 0.8,
+          "air_max": 10.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.05,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 17.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.02,
+          "wind_max": 12.2,
+          "rain": 0.0,
+          "air_max": 10.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.09,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 17.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.0,
+          "wind_max": 6.1,
+          "rain": 0.0,
+          "air_max": 11.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.11,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 17.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 8.95,
+          "wind_max": 14.8,
+          "rain": 0.0,
+          "air_max": 13.5,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.16,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 15.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.12,
+          "wind_max": 8.8,
+          "rain": 0.0,
+          "air_max": 14.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.99,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 11.8,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuzla",
+      "name": "Tuzla",
+      "lat": 40.8,
+      "lon": 29.28,
+      "sst_baseline": 13.04,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 9.85,
+          "wind_max": 21.5,
+          "rain": 4.2,
+          "air_max": 8.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.19,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 15.3,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 9.99,
+          "wind_max": 18.9,
+          "rain": 4.5,
+          "air_max": 7.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.05,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 19.8,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 10.05,
+          "wind_max": 18.0,
+          "rain": 0.6,
+          "air_max": 9.5,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.99,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 18.5,
+            "season_factor": 0.01
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.85,
+          "wind_max": 9.1,
+          "rain": 0.0,
+          "air_max": 10.3,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.19,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 18.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.43,
+          "wind_max": 5.6,
+          "rain": 0.0,
+          "air_max": 11.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.61,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 18.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 9.23,
+          "wind_max": 8.0,
+          "rain": 0.0,
+          "air_max": 14.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.81,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 17.6,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.17,
+          "wind_max": 5.1,
+          "rain": 0.0,
+          "air_max": 15.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.87,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 9.3,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "izmit",
+      "name": "İzmit Bay",
+      "lat": 40.72,
+      "lon": 29.5,
+      "sst_baseline": 13.23,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 10.61,
+          "wind_max": 16.4,
+          "rain": 7.6,
+          "air_max": 8.7,
+          "vibrio": "low",
+          "mucilage_score": 4,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.62,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 19.6,
+            "season_factor": 0.1
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 10.86,
+          "wind_max": 12.8,
+          "rain": 8.7,
+          "air_max": 8.4,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.37,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 28.3,
+            "season_factor": 0.14
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 10.21,
+          "wind_max": 14.3,
+          "rain": 0.2,
+          "air_max": 9.7,
+          "vibrio": "low",
+          "mucilage_score": 2,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.02,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 27.6,
+            "season_factor": 0.04
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.6,
+          "wind_max": 7.2,
+          "rain": 0.0,
+          "air_max": 11.3,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.63,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 27.6,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.03,
+          "wind_max": 4.5,
+          "rain": 0.0,
+          "air_max": 13.6,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -4.2,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 27.6,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 8.56,
+          "wind_max": 10.8,
+          "rain": 0.0,
+          "air_max": 15.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -4.67,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 25.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 8.9,
+          "wind_max": 11.5,
+          "rain": 0.0,
+          "air_max": 15.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -4.33,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 16.5,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "yalova",
+      "name": "Yalova",
+      "lat": 40.68,
+      "lon": 29.25,
+      "sst_baseline": 13.09,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 10.45,
+          "wind_max": 14.2,
+          "rain": 11.8,
+          "air_max": 8.1,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.64,
+            "calm_days_of_7": 5,
+            "rain_7d_mm": 24.3,
+            "season_factor": 0.07
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 10.33,
+          "wind_max": 11.9,
+          "rain": 14.7,
+          "air_max": 7.8,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.76,
+            "calm_days_of_7": 5,
+            "rain_7d_mm": 39.0,
+            "season_factor": 0.06
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 9.86,
+          "wind_max": 11.4,
+          "rain": 0.2,
+          "air_max": 10.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.23,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 37.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.55,
+          "wind_max": 9.3,
+          "rain": 0.0,
+          "air_max": 11.4,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.54,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 37.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.16,
+          "wind_max": 12.1,
+          "rain": 0.0,
+          "air_max": 13.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.93,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 37.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 9.16,
+          "wind_max": 14.2,
+          "rain": 0.0,
+          "air_max": 15.7,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.93,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 35.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.15,
+          "wind_max": 12.3,
+          "rain": 0.0,
+          "air_max": 15.7,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.94,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 26.7,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemlik",
+      "name": "Gemlik",
+      "lat": 40.42,
+      "lon": 29.08,
+      "sst_baseline": 12.07,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 9.96,
+          "wind_max": 8.8,
+          "rain": 4.6,
+          "air_max": 8.7,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.11,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 13.9,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 10.1,
+          "wind_max": 6.1,
+          "rain": 3.0,
+          "air_max": 8.9,
+          "vibrio": "low",
+          "mucilage_score": 1,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.97,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 16.9,
+            "season_factor": 0.02
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 9.7,
+          "wind_max": 5.0,
+          "rain": 0.2,
+          "air_max": 9.6,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.37,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 15.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.64,
+          "wind_max": 5.8,
+          "rain": 0.0,
+          "air_max": 10.6,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.43,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 15.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.57,
+          "wind_max": 6.9,
+          "rain": 0.0,
+          "air_max": 12.3,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.5,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 15.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 9.68,
+          "wind_max": 7.6,
+          "rain": 0.0,
+          "air_max": 14.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.39,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 11.8,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.3,
+          "wind_max": 7.9,
+          "rain": 0.0,
+          "air_max": 16.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.77,
+            "calm_days_of_7": 7,
+            "rain_7d_mm": 7.8,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mudanya",
+      "name": "Mudanya",
+      "lat": 40.4,
+      "lon": 28.85,
+      "sst_baseline": 12.57,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 11.02,
+          "wind_max": 12.3,
+          "rain": 7.4,
+          "air_max": 8.5,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.55,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 17.2,
+            "season_factor": 0.17
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 11.41,
+          "wind_max": 15.7,
+          "rain": 5.3,
+          "air_max": 8.0,
+          "vibrio": "low",
+          "mucilage_score": 9,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.16,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 22.5,
+            "season_factor": 0.24
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 11.12,
+          "wind_max": 5.8,
+          "rain": 0.4,
+          "air_max": 10.3,
+          "vibrio": "low",
+          "mucilage_score": 7,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.45,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 21.4,
+            "season_factor": 0.19
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 10.92,
+          "wind_max": 5.2,
+          "rain": 0.0,
+          "air_max": 11.3,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.65,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 21.4,
+            "season_factor": 0.15
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 10.51,
+          "wind_max": 6.2,
+          "rain": 0.0,
+          "air_max": 12.5,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.06,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 21.4,
+            "season_factor": 0.08
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 9.97,
+          "wind_max": 8.2,
+          "rain": 0.0,
+          "air_max": 15.4,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.6,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 19.2,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.28,
+          "wind_max": 8.4,
+          "rain": 0.0,
+          "air_max": 16.8,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.29,
+            "calm_days_of_7": 6,
+            "rain_7d_mm": 13.1,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandirma",
+      "name": "Bandırma",
+      "lat": 40.4,
+      "lon": 27.95,
+      "sst_baseline": 12.71,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 11.22,
+          "wind_max": 27.0,
+          "rain": 9.1,
+          "air_max": 7.7,
+          "vibrio": "low",
+          "mucilage_score": 5,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.49,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 35.8,
+            "season_factor": 0.2
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 11.08,
+          "wind_max": 19.8,
+          "rain": 6.1,
+          "air_max": 7.4,
+          "vibrio": "low",
+          "mucilage_score": 5,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.63,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 41.9,
+            "season_factor": 0.18
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 10.47,
+          "wind_max": 6.1,
+          "rain": 0.3,
+          "air_max": 10.6,
+          "vibrio": "low",
+          "mucilage_score": 2,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.24,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 37.0,
+            "season_factor": 0.08
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 10.12,
+          "wind_max": 4.0,
+          "rain": 0.0,
+          "air_max": 10.4,
+          "vibrio": "low",
+          "mucilage_score": 1,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.59,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 33.6,
+            "season_factor": 0.02
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 10.0,
+          "wind_max": 5.2,
+          "rain": 0.0,
+          "air_max": 10.0,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.71,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 33.6,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 10.0,
+          "wind_max": 18.4,
+          "rain": 0.0,
+          "air_max": 14.5,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.71,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 23.1,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 10.82,
+          "wind_max": 25.6,
+          "rain": 0.0,
+          "air_max": 14.5,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.89,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 15.5,
+            "season_factor": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "erdek",
+      "name": "Erdek",
+      "lat": 40.42,
+      "lon": 27.75,
+      "sst_baseline": 12.8,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 13.72,
+          "wind_max": 25.5,
+          "rain": 7.3,
+          "air_max": 7.7,
+          "vibrio": "low",
+          "mucilage_score": 32,
+          "mucilage": "moderate",
+          "mucilage_factors": {
+            "sst_anomaly_c": 0.92,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 35.9,
+            "season_factor": 0.62
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 13.65,
+          "wind_max": 16.5,
+          "rain": 4.6,
+          "air_max": 7.6,
+          "vibrio": "low",
+          "mucilage_score": 32,
+          "mucilage": "moderate",
+          "mucilage_factors": {
+            "sst_anomaly_c": 0.85,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 40.5,
+            "season_factor": 0.61
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 11.9,
+          "wind_max": 5.5,
+          "rain": 0.3,
+          "air_max": 10.6,
+          "vibrio": "low",
+          "mucilage_score": 11,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -0.9,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 36.2,
+            "season_factor": 0.32
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 11.22,
+          "wind_max": 3.6,
+          "rain": 0.0,
+          "air_max": 11.0,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.58,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 28.9,
+            "season_factor": 0.2
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 10.38,
+          "wind_max": 3.7,
+          "rain": 0.0,
+          "air_max": 10.8,
+          "vibrio": "low",
+          "mucilage_score": 2,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.42,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 28.9,
+            "season_factor": 0.06
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 10.11,
+          "wind_max": 14.5,
+          "rain": 0.0,
+          "air_max": 14.9,
+          "vibrio": "low",
+          "mucilage_score": 1,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.69,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 19.0,
+            "season_factor": 0.02
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 10.26,
+          "wind_max": 21.0,
+          "rain": 0.0,
+          "air_max": 14.9,
+          "vibrio": "low",
+          "mucilage_score": 1,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.54,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 12.2,
+            "season_factor": 0.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "marmara_island",
+      "name": "Marmara Island",
+      "lat": 40.6,
+      "lon": 27.6,
+      "sst_baseline": 12.83,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 11.01,
+          "wind_max": 24.7,
+          "rain": 7.0,
+          "air_max": 5.4,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.82,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 25.6,
+            "season_factor": 0.17
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 11.07,
+          "wind_max": 18.2,
+          "rain": 3.2,
+          "air_max": 5.6,
+          "vibrio": "low",
+          "mucilage_score": 6,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.76,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 28.8,
+            "season_factor": 0.18
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 10.78,
+          "wind_max": 6.1,
+          "rain": 0.2,
+          "air_max": 8.6,
+          "vibrio": "low",
+          "mucilage_score": 4,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.05,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 25.5,
+            "season_factor": 0.13
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 10.62,
+          "wind_max": 4.7,
+          "rain": 0.0,
+          "air_max": 9.0,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.21,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 25.1,
+            "season_factor": 0.1
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 10.55,
+          "wind_max": 5.8,
+          "rain": 0.0,
+          "air_max": 9.8,
+          "vibrio": "low",
+          "mucilage_score": 3,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.28,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 25.1,
+            "season_factor": 0.09
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 10.36,
+          "wind_max": 9.4,
+          "rain": 0.0,
+          "air_max": 11.9,
+          "vibrio": "low",
+          "mucilage_score": 2,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.47,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 14.6,
+            "season_factor": 0.06
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 10.45,
+          "wind_max": 10.4,
+          "rain": 0.0,
+          "air_max": 12.8,
+          "vibrio": "low",
+          "mucilage_score": 2,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.38,
+            "calm_days_of_7": 5,
+            "rain_7d_mm": 10.4,
+            "season_factor": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "tekirdag",
+      "name": "Tekirdağ",
+      "lat": 40.95,
+      "lon": 27.55,
+      "sst_baseline": 12.29,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 10.33,
+          "wind_max": 22.7,
+          "rain": 1.8,
+          "air_max": 7.2,
+          "vibrio": "low",
+          "mucilage_score": 1,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -1.96,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 7.6,
+            "season_factor": 0.06
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 10.07,
+          "wind_max": 15.5,
+          "rain": 1.3,
+          "air_max": 8.3,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.22,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 8.9,
+            "season_factor": 0.01
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 9.95,
+          "wind_max": 11.8,
+          "rain": 0.1,
+          "air_max": 10.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.34,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 8.5,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 9.87,
+          "wind_max": 7.9,
+          "rain": 0.0,
+          "air_max": 11.7,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.42,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 8.2,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 9.83,
+          "wind_max": 7.8,
+          "rain": 0.0,
+          "air_max": 10.7,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.46,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 8.2,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 9.85,
+          "wind_max": 17.8,
+          "rain": 0.0,
+          "air_max": 14.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.44,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 3.3,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 10.0,
+          "wind_max": 12.5,
+          "rain": 0.0,
+          "air_max": 15.4,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.29,
+            "calm_days_of_7": 4,
+            "rain_7d_mm": 3.2,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "silivri",
+      "name": "Silivri",
+      "lat": 41.05,
+      "lon": 28.25,
+      "sst_baseline": 11.89,
+      "days": [
+        {
+          "date": "2026-12-27",
+          "sst": 9.62,
+          "wind_max": 24.0,
+          "rain": 3.1,
+          "air_max": 7.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.27,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 8.0,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "sst": 9.12,
+          "wind_max": 22.6,
+          "rain": 2.2,
+          "air_max": 7.2,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.77,
+            "calm_days_of_7": 1,
+            "rain_7d_mm": 10.2,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "sst": 8.9,
+          "wind_max": 10.5,
+          "rain": 0.9,
+          "air_max": 10.4,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.99,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 9.0,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-30",
+          "sst": 8.59,
+          "wind_max": 7.1,
+          "rain": 0.0,
+          "air_max": 10.5,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.3,
+            "calm_days_of_7": 2,
+            "rain_7d_mm": 9.0,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "sst": 8.38,
+          "wind_max": 11.9,
+          "rain": 0.0,
+          "air_max": 10.8,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.51,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 9.0,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "sst": 8.65,
+          "wind_max": 17.9,
+          "rain": 0.0,
+          "air_max": 12.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -3.24,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 6.4,
+            "season_factor": 0.0
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "sst": 9.19,
+          "wind_max": 17.7,
+          "rain": 0.0,
+          "air_max": 13.9,
+          "vibrio": "low",
+          "mucilage_score": 0,
+          "mucilage": "low",
+          "mucilage_factors": {
+            "sst_anomaly_c": -2.7,
+            "calm_days_of_7": 3,
+            "rain_7d_mm": 6.2,
+            "season_factor": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}
