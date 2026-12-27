@@ -46,8 +46,9 @@ function markerColor(p) {
 function renderMap() {
   if (!map) {
     map = L.map("map", { scrollWheelZoom: false }).setView([40.72, 28.5], 8);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 12,
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 12,
     }).addTo(map);
     state.data.points.forEach(p => {
       markers[p.id] = L.circleMarker([p.lat, p.lon], { radius: 11, weight: 3, fillOpacity: 0.9 })
