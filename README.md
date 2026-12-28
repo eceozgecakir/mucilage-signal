@@ -8,6 +8,8 @@ for swimmers, beaches, fishers and seafood consumers around the Sea of Marmara, 
 
 Built for [Hack The Cure 2026](https://hackthecure.world/), Environmental Development track.
 
+📚 **Evidence and our data findings:** [docs/RESEARCH.md](docs/RESEARCH.md)
+
 ## How it works
 
 1. `scripts/fetch_risk.py` pulls sea surface temperature, wind and rain for 11 coastal points.

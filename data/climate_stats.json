@@ -1,0 +1,162 @@
+{
+ "years": [
+  {
+   "year": 2000,
+   "mean_sst": 15.72,
+   "days_18": 154,
+   "days_24": 18
+  },
+  {
+   "year": 2001,
+   "mean_sst": 16.17,
+   "days_18": 148,
+   "days_24": 56
+  },
+  {
+   "year": 2002,
+   "mean_sst": 16.04,
+   "days_18": 153,
+   "days_24": 48
+  },
+  {
+   "year": 2003,
+   "mean_sst": 15.44,
+   "days_18": 147,
+   "days_24": 47
+  },
+  {
+   "year": 2004,
+   "mean_sst": 15.64,
+   "days_18": 148,
+   "days_24": 19
+  },
+  {
+   "year": 2005,
+   "mean_sst": 15.77,
+   "days_18": 141,
+   "days_24": 43
+  },
+  {
+   "year": 2006,
+   "mean_sst": 15.6,
+   "days_18": 150,
+   "days_24": 34
+  },
+  {
+   "year": 2007,
+   "mean_sst": 16.4,
+   "days_18": 156,
+   "days_24": 62
+  },
+  {
+   "year": 2008,
+   "mean_sst": 16.18,
+   "days_18": 156,
+   "days_24": 31
+  },
+  {
+   "year": 2009,
+   "mean_sst": 16.3,
+   "days_18": 170,
+   "days_24": 35
+  },
+  {
+   "year": 2010,
+   "mean_sst": 16.74,
+   "days_18": 145,
+   "days_24": 64
+  },
+  {
+   "year": 2011,
+   "mean_sst": 15.88,
+   "days_18": 146,
+   "days_24": 43
+  },
+  {
+   "year": 2012,
+   "mean_sst": 16.56,
+   "days_18": 167,
+   "days_24": 62
+  },
+  {
+   "year": 2013,
+   "mean_sst": 16.18,
+   "days_18": 153,
+   "days_24": 42
+  },
+  {
+   "year": 2014,
+   "mean_sst": 16.41,
+   "days_18": 155,
+   "days_24": 52
+  },
+  {
+   "year": 2015,
+   "mean_sst": 16.18,
+   "days_18": 159,
+   "days_24": 44
+  },
+  {
+   "year": 2016,
+   "mean_sst": 16.8,
+   "days_18": 167,
+   "days_24": 71
+  },
+  {
+   "year": 2017,
+   "mean_sst": 16.22,
+   "days_18": 155,
+   "days_24": 56
+  },
+  {
+   "year": 2018,
+   "mean_sst": 16.91,
+   "days_18": 161,
+   "days_24": 69
+  },
+  {
+   "year": 2019,
+   "mean_sst": 16.99,
+   "days_18": 174,
+   "days_24": 47
+  },
+  {
+   "year": 2020,
+   "mean_sst": 17.04,
+   "days_18": 160,
+   "days_24": 57
+  },
+  {
+   "year": 2021,
+   "mean_sst": 16.56,
+   "days_18": 146,
+   "days_24": 67
+  },
+  {
+   "year": 2022,
+   "mean_sst": 16.29,
+   "days_18": 148,
+   "days_24": 40
+  },
+  {
+   "year": 2023,
+   "mean_sst": 17.02,
+   "days_18": 175,
+   "days_24": 61
+  },
+  {
+   "year": 2024,
+   "mean_sst": 17.56,
+   "days_18": 157,
+   "days_24": 80
+  },
+  {
+   "year": 2025,
+   "mean_sst": 16.89,
+   "days_18": 164,
+   "days_24": 52
+  }
+ ],
+ "trend_c_per_decade": 0.54,
+ "days_24_trend_per_decade": 10.9
+}
