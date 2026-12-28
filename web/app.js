@@ -85,10 +85,50 @@ async function historySnapshot(iso) {
   return { generated_at: null, points };
 }
 
+let historyRequest = 0;
 async function showHistory(iso) {
+  const req = ++historyRequest;
   state.histDate = iso;
-  state.data = await historySnapshot(iso);
+  const snapshot = await historySnapshot(iso);
+  if (req !== historyRequest) return;  // a newer date was chosen while loading
+  state.data = snapshot;
   render();
+}
+
+/* ---------- Play ---------- */
+
+const PLAY_TICK_MS = 120;
+let playing = false;
+
+function setPlayButton() {
+  const b = document.getElementById("play");
+  b.textContent = playing ? "⏸" : "▶";
+  b.classList.toggle("on", playing);
+}
+
+async function playLoop() {
+  while (playing) {
+    const step = +document.getElementById("speed").value;
+    const next = addDays(state.histDate, step);
+    if (next > HISTORY_MAX) { stopPlay(); break; }
+    const started = performance.now();
+    await showHistory(next);
+    const wait = PLAY_TICK_MS - (performance.now() - started);
+    await new Promise(r => setTimeout(r, Math.max(0, wait)));
+  }
+}
+
+function startPlay() {
+  if (playing) return;
+  if (addDays(state.histDate, 1) > HISTORY_MAX) state.histDate = HISTORY_MIN;
+  playing = true;
+  setPlayButton();
+  playLoop();
+}
+
+function stopPlay() {
+  playing = false;
+  setPlayButton();
 }
 
 /* ---------- Rendering ---------- */
@@ -114,7 +154,7 @@ function renderStatic() {
     const b = document.createElement("button");
     b.className = "chip small" + (history && iso === state.histDate ? " on" : "");
     b.textContent = label;
-    b.onclick = () => showHistory(iso);
+    b.onclick = () => { stopPlay(); showHistory(iso); };
     events.appendChild(b);
   });
 }
@@ -136,6 +176,7 @@ function renderMap() {
     state.data.points.forEach(p => {
       markers[p.id] = L.circleMarker([p.lat, p.lon], { radius: 11, weight: 3, fillOpacity: 0.9 })
         .addTo(map)
+        .bindTooltip(p.name)
         .on("click", () => { state.pointId = p.id; render(); });
     });
   }
@@ -143,7 +184,7 @@ function renderMap() {
     markers[p.id].setStyle({
       fillColor: markerColor(p),
       color: p.id === state.pointId ? "#0b3954" : "#ffffff",
-    }).bindTooltip(p.name);
+    });
   });
 
   const legend = document.getElementById("legend");
@@ -213,17 +254,38 @@ function renderAdvice(p) {
 }
 
 // Year chart: SST vs normal, 18 °C Vibrio line, mucilage-driver band, marker on chosen day.
+// Redrawn only when the year, point or language changes; otherwise just the marker moves.
+const CHART = { W: 800, H: 170, top: 8, bottom: 128, left: 34, right: 792 };
+let chartKey = null, chartN = 365;
+const chartX = i => CHART.left + (i / (chartN - 1)) * (CHART.right - CHART.left);
+
+function moveChartMarker() {
+  const year = state.histDate.slice(0, 4);
+  const xs = chartX(dayIndex(state.histDate, year));
+  const marker = document.getElementById("chart-marker");
+  marker.setAttribute("x1", xs);
+  marker.setAttribute("x2", xs);
+  const label = document.getElementById("chart-date");
+  label.textContent = new Date(state.histDate + "T12:00").toLocaleDateString(locale(), { day: "numeric", month: "short" });
+  // Keep the label inside the chart near the right edge.
+  const flip = xs > CHART.right - 70;
+  label.setAttribute("x", flip ? xs - 6 : xs + 6);
+  label.setAttribute("text-anchor", flip ? "end" : "start");
+}
+
 async function renderYearChart() {
   const year = state.histDate.slice(0, 4);
+  const key = `${year}|${state.pointId}|${state.lang}`;
+  if (key === chartKey) { moveChartMarker(); return; }
   const file = await loadYear(year);
+  if (state.histDate.slice(0, 4) !== year) return;  // year changed while loading
   const cols = file.points[state.pointId];
-  const W = 800, H = 170, top = 8, bottom = 128, left = 34, right = 792;
-  const n = cols.sst.length;
+  const { H, top, bottom, left, right } = CHART;
+  chartN = cols.sst.length;
   const vals = cols.sst.concat(cols.normal).filter(v => v != null);
   const lo = Math.floor(Math.min(...vals, 8)), hi = Math.ceil(Math.max(...vals, 26));
-  const x = i => left + (i / (n - 1)) * (right - left);
   const y = v => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
-  const line = arr => arr.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`))
+  const line = arr => arr.map((v, i) => (v == null ? null : `${chartX(i).toFixed(1)},${y(v).toFixed(1)}`))
     .filter(Boolean).join(" ");
 
   const grid = [];
@@ -234,16 +296,15 @@ async function renderYearChart() {
   const months = [];
   for (let m = 0; m < 12; m++) {
     const i = dayIndex(`${year}-${String(m + 1).padStart(2, "0")}-01`, year);
+    if (i >= chartN) break;
     const label = new Date(Date.UTC(year, m, 15)).toLocaleString(locale(), { month: "short" });
-    months.push(`<text x="${x(i) + 4}" y="${H - 6}" class="axis">${label}</text>`);
+    months.push(`<text x="${chartX(i) + 4}" y="${H - 6}" class="axis">${label}</text>`);
   }
   const band = cols.o.map((o, i) => (o > 0
-    ? `<rect x="${x(i)}" y="${bottom + 6}" width="${(right - left) / n + 0.5}" height="12" fill="${MUCILAGE_COLORS[OVERALL_LEVELS[o]]}"/>`
+    ? `<rect x="${chartX(i)}" y="${bottom + 6}" width="${(right - left) / chartN + 0.5}" height="12" fill="${MUCILAGE_COLORS[OVERALL_LEVELS[o]]}"/>`
     : "")).join("");
-  const sel = dayIndex(state.histDate, year);
 
-  const svg = document.getElementById("chart");
-  svg.innerHTML = `
+  document.getElementById("chart").innerHTML = `
     ${grid.join("")}
     <text x="${left + 8}" y="${top + 18}" class="year-mark">${year} · ${point().name}</text>
     <line x1="${left}" x2="${right}" y1="${y(18)}" y2="${y(18)}" class="vibrio-line"/>
@@ -252,18 +313,44 @@ async function renderYearChart() {
     <rect x="${left}" y="${bottom + 6}" width="${right - left}" height="12" class="band-bg"/>
     ${band}
     ${months.join("")}
-    <line x1="${x(sel)}" x2="${x(sel)}" y1="${top}" y2="${bottom + 18}" class="marker"/>`;
-  svg.onclick = e => {
-    const r = svg.getBoundingClientRect();
-    const i = Math.round(((e.clientX - r.left) / r.width * W - left) / (right - left) * (n - 1));
-    const iso = addDays(`${year}-01-01`, Math.max(0, Math.min(n - 1, i)));
-    if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
-  };
+    <line id="chart-marker" y1="${top}" y2="${bottom + 18}" class="marker"/>
+    <text id="chart-date" y="${top + 38}" class="date-mark"></text>`;
+  chartKey = key;
+  moveChartMarker();
 
   document.getElementById("chart-legend").innerHTML =
     `<span><i class="sw sst"></i>${t().chartSst}</span>` +
     `<span><i class="sw normal"></i>${t().chartNormal}</span>` +
     `<span><i class="sw vib"></i>${t().chartVibrio}</span>`;
+}
+
+// Drag (mouse, pen or touch) anywhere on the chart to scrub through the year.
+function setupChartScrub() {
+  const svg = document.getElementById("chart");
+  let dragging = false, pendingX = null;
+  const seek = clientX => {
+    const r = svg.getBoundingClientRect();
+    const year = state.histDate.slice(0, 4);
+    const frac = ((clientX - r.left) / r.width * CHART.W - CHART.left) / (CHART.right - CHART.left);
+    const i = Math.max(0, Math.min(chartN - 1, Math.round(frac * (chartN - 1))));
+    const iso = addDays(`${year}-01-01`, i);
+    if (iso !== state.histDate && iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
+  };
+  svg.addEventListener("pointerdown", e => {
+    stopPlay();
+    dragging = true;
+    svg.setPointerCapture(e.pointerId);
+    seek(e.clientX);
+  });
+  svg.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    // At most one seek per animation frame keeps dragging smooth.
+    if (pendingX === null) requestAnimationFrame(() => { seek(pendingX); pendingX = null; });
+    pendingX = e.clientX;
+  });
+  const end = () => { dragging = false; };
+  svg.addEventListener("pointerup", end);
+  svg.addEventListener("pointercancel", end);
 }
 
 function render() {
@@ -294,10 +381,14 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
 document.querySelectorAll("[data-layer]").forEach(b => b.onclick = () => { state.layer = b.dataset.layer; render(); });
 document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
   state.mode = b.dataset.mode;
+  stopPlay();
   if (state.mode === "history") showHistory(state.histDate);
   else { state.data = state.live; render(); }
 });
+setupChartScrub();
+document.getElementById("play").onclick = () => (playing ? stopPlay() : startPlay());
 document.getElementById("hist-date").onchange = e => {
+  stopPlay();
   const iso = e.target.value;
   if (iso >= HISTORY_MIN && iso <= HISTORY_MAX) showHistory(iso);
 };
@@ -309,7 +400,7 @@ function goToYear(year) {
   iso = iso < HISTORY_MIN ? HISTORY_MIN : iso > HISTORY_MAX ? HISTORY_MAX : iso;
   showHistory(iso);
 }
-document.getElementById("year-select").onchange = e => goToYear(e.target.value);
+document.getElementById("year-select").onchange = e => { stopPlay(); goToYear(e.target.value); };
 document.getElementById("year-prev").onclick = () => goToYear(+state.histDate.slice(0, 4) - 1);
 document.getElementById("year-next").onclick = () => goToYear(+state.histDate.slice(0, 4) + 1);
 

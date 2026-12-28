@@ -89,7 +89,7 @@ button { font: inherit; cursor: pointer; }
 .sw.sst { border-color: var(--accent); }
 .sw.normal { border-color: var(--muted); border-top-style: dashed; }
 .sw.vib { border-color: #e76f51; border-top-style: dashed; }
-#chart { width: 100%; height: 170px; cursor: crosshair; display: block; }
+#chart { width: 100%; height: 170px; cursor: ew-resize; display: block; touch-action: none; user-select: none; }
 #chart .grid { stroke: var(--line); stroke-width: 1; }
 #chart .axis { fill: var(--muted); font-size: 12px; }
 #chart .year-mark { fill: var(--ink); font-size: 15px; font-weight: 700; opacity: .8; }
@@ -98,6 +98,18 @@ button { font: inherit; cursor: pointer; }
 #chart .vibrio-line { stroke: #e76f51; stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
 #chart .band-bg { fill: var(--accent-soft); }
 #chart .marker { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#chart .date-mark { fill: var(--ink); font-size: 12px; font-weight: 600; }
+
+.player { display: flex; align-items: center; gap: 4px; }
+.play {
+  width: 36px; height: 30px; border-radius: 8px; border: 0;
+  background: var(--accent); color: #fff; font-size: 14px;
+}
+.play.on { background: var(--warm); }
+.player select {
+  font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink);
+}
 .hint { font-size: 12px; color: var(--muted); }
 
 /* Map */

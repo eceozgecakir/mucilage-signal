@@ -34,6 +34,14 @@
   <main class="layout">
     <section class="card timeline" id="timeline" hidden>
       <div class="timeline-head">
+        <div class="player">
+          <button id="play" class="play" aria-label="Play">▶</button>
+          <select id="speed" aria-label="Speed">
+            <option value="1">1×</option>
+            <option value="3" selected>3×</option>
+            <option value="7">7×</option>
+          </select>
+        </div>
         <div class="year-nav">
           <button id="year-prev" aria-label="Previous year">◀</button>
           <select id="year-select" aria-label="Year"></select>
