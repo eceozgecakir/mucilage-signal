@@ -72,17 +72,75 @@ Our warming figure is close to the satellite-based 0.64 °C/decade (1982-2021) r
 Beşiktepe, the largest trend among the Marmara, North Aegean and western Black Sea.
 [EGU23 abstract](https://meetingorganizer.copernicus.org/EGU23/EGU23-15096.html)
 
+### Marine heatwaves in the Sea of Marmara, 2000-2025 **(our analysis)**
+We applied the standard definition of a marine heatwave, Hobday et al. (2016) — at least 5
+consecutive days above the **90th percentile** of the 2000-2020 normal for that day of year,
+events less than 3 days apart joined, categories from Hobday et al. (2018) — to the same
+basin-mean OSTIA series. Code: [`scripts/heatwaves.py`](../scripts/heatwaves.py).
+
+| Finding | Value |
+|---|---|
+| Marine heatwaves, 2000-2025 **(our analysis)** | **55 events, 1040 heatwave days** |
+| Heatwave days per year, 2000-04 avg → 2021-25 avg **(our analysis)** | **6 → 92 days (15×)** |
+| Longest event **(our analysis)** | **131 days, 20 Dec 2023 - 28 Apr 2024**, peak +4.2 °C, category *severe* |
+| Strongest category reached | severe (1 event); 14 strong, 40 moderate |
+
+This is a sharper signal than the annual mean SST trend: the sea is not just warmer on average,
+it now spends roughly a quarter of the year in a state that was rare 25 years ago.
+
+**Every known mucilage outbreak followed a marine heatwave within weeks (our analysis):**
+
+| Outbreak | Marine heatwave just before it |
+|---|---|
+| Autumn 2007 (Dardanelles to İzmit) | 21 Aug - 7 Sep 2007, 18 days, moderate |
+| Spring 2021 (whole sea) | **2 Feb - 1 Mar 2021, 28 days, strong** — a *winter* heatwave, exactly the missing winter mixing the literature describes |
+| Autumn 2024 (first seen Erdek, 23 Oct) | **22 Aug - 19 Oct 2024, 59 days, strong** — it ended **4 days** before the mucilage was reported |
+
+**How much this proves:** not as much as it looks. There were 55 heatwaves in 26 years, so a
+heatwave shortly before an outbreak is not rare by chance. The honest reading is that a marine
+heatwave looks **necessary but not sufficient** — which is the same conclusion as our index
+backtest below, and points at the same missing driver: nutrient load.
+
+The Marmara has the largest warming trend of its neighbouring seas, and marine heatwaves here were
+measured independently by Tokat & Beşiktepe for 1982-2021, so our method can be checked against
+published work ([CIESM Monograph 51](https://ciesm.org/online/monographs/full/CIESM_Workshop_Monograph_51.pdf)).
+
+Heatwaves also matter for the Vibrio side of this project directly: they are what turned warm
+summers into case spikes in northern Europe in 2014 and 2018 (section 1).
+
 ### We tested whether mucilage can be forecast, and it cannot (with open data)
 We built a Mucilage Risk Index from the drivers in the literature (SST anomaly, 90-day warm
 memory, calm water, rain run-off), set its weights *before* testing, and ran it on every day from
 2000 to 2026. The known outbreak years (2007, 2021) did **not** stand out: they ranked 13th and
-14th of 27 years. Satellite chlorophyll did not help either: it read *below* normal during the
+14th of 27 years. (We later found two more events — October 2024 in the Gulf of Erdek, and an
+ongoing one since November 2026 — see "Four outbreaks, not two" below.) Satellite chlorophyll did not help either: it read *below* normal during the
 2021 peak, likely because turbid water and the mucilage layer disturb the satellite signal.
 
 **Conclusion:** temperature and weather alone do not explain mucilage; the missing driver is
 wastewater nutrient load, which has no open daily data. So Mucilage Signal shows mucilage
 **conditions as information, not a forecast**, and its message for policy is clear:
 cutting nutrient pollution (advanced wastewater treatment) is the lever, not only climate.
+
+### Four outbreaks, not two — and the latest one never reached the surface
+- A **new event in October 2024**, first seen in the Gulf of Erdek on 23 October 2024, is
+  documented in the Turkish Journal of Maritime and Marine Sciences. The authors attribute it to
+  domestic, industrial and agricultural waste plus temperature anomalies and stagnant water
+  ([TRJMMS](https://dergipark.org.tr/en/pub/trjmms/article/1838428)).
+- Mucilage **returned in November 2026 and is still present**, but **under water**: divers and
+  researchers report it at 3-25 m depth, densest between 12 and 27 m, covering the seabed, *Pinna*
+  and corals, from the Dardanelles to Tekirdağ and from Erdek to the Princes' Islands. Gebze
+  Technical University mapped ~4.7 km² on a Sentinel-2 image of 22 November 2026
+  ([Medyascope](https://medyascope.tv/2026/02/03/marmara-denizinde-musilaj-tehdidi-suruyor/),
+  [Evrensel](https://www.evrensel.net/haber/6015842/marmara-da-musilaj-suyun-altinda-etkisini-surduruyor)).
+- METU's *Deniz Kaşifi* glider found the same in 2025: 807 dives over a 600 km route, mucilage
+  persisting at depth while the surface looked clean
+  ([T24](https://t24.com.tr/yasam/deniz-kasifi-gliderin-kesif-verileri-aciklandi-marmara-da-musilaj-tehdidi-suruyor,1296374)).
+
+**Why this matters for the tool.** The recent events are autumn/winter and subsurface — the
+opposite of the warm, calm, late-spring pattern our Mucilage Risk Index was built around, and
+invisible from the surface a swimmer sees. A clean surface does not mean a clean sea. This is a
+limitation of every surface-based tool, ours included, and it is why we show conditions rather
+than a verdict.
 
 ## 4. What already exists, and the gap
 

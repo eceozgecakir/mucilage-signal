@@ -55,6 +55,9 @@ function decodeDay(cols, i, iso) {
     date: iso,
     sst: cols.sst[i],
     sst_normal: cols.normal[i],
+    sst_p90: cols.p90 ? cols.p90[i] : null,
+    above_p90: cols.p90 ? cols.sst[i] > cols.p90[i] : null,
+    mhw: cols.mhw ? !!cols.mhw[i] : false,
     vibrio: VIBRIO_LEVELS[cols.vib[i]],
     chl_ratio: cols.chl[i],
     mucilage_factors: {
@@ -79,10 +82,32 @@ async function historySnapshot(iso) {
       const day = cols && decodeDay(cols, dayIndex(d, file.year), d);
       if (day) days.push(day);
     }
+    const cols = files[iso.slice(0, 4)]?.points[p.id];
     return { id: p.id, name: p.name, lat: p.lat, lon: p.lon,
-             chl: days[0]?.chl_ratio != null ? { ratio: days[0].chl_ratio } : null, days };
+             chl: days[0]?.chl_ratio != null ? { ratio: days[0].chl_ratio } : null,
+             heatwave: heatwaveOnDay(cols, iso), days };
   });
   return { generated_at: null, points };
+}
+
+// In history mode there is no stored event list, so count back through the year's
+// "mhw" column to find which day of the heatwave the chosen date is.
+function heatwaveOnDay(cols, iso) {
+  if (!cols?.mhw) return null;
+  const year = iso.slice(0, 4);
+  const i = dayIndex(iso, year);
+  if (!cols.mhw[i]) return null;
+  let start = i;
+  while (start > 0 && cols.mhw[start - 1]) start--;
+  return {
+    start: addDays(`${year}-01-01`, start),
+    day: i - start + 1,
+    above_normal_c: cols.sst[i] != null && cols.normal[i] != null
+      ? +(cols.sst[i] - cols.normal[i]).toFixed(2) : null,
+    above_threshold_c: cols.sst[i] != null && cols.p90?.[i] != null
+      ? +(cols.sst[i] - cols.p90[i]).toFixed(2) : null,
+    category: null,
+  };
 }
 
 let historyRequest = 0;
@@ -207,10 +232,25 @@ function renderVibrio(p) {
     `${t().sea} <b>${today.sst.toFixed(1)} °C</b> · ${t().normal} ${today.sst_normal.toFixed(1)} °C ` +
     `<span class="${diff >= 0 ? "warm" : "cool"}">(${diff >= 0 ? "+" : ""}${diff.toFixed(1)})</span>`;
 
+  renderHeatwave(p);
+
   document.getElementById("forecast").innerHTML = p.days.slice(0, 7).map(d => {
     const wd = t().weekday[new Date(d.date + "T12:00").getDay()];
-    return `<div class="day"><span>${wd}</span><i style="background:${VIBRIO_COLORS[d.vibrio]}"></i><b>${d.sst.toFixed(0)}°</b></div>`;
+    const hot = d.above_p90 ? " hot" : "";
+    return `<div class="day${hot}"><span>${wd}</span><i style="background:${VIBRIO_COLORS[d.vibrio]}"></i><b>${d.sst.toFixed(0)}°</b></div>`;
   }).join("");
+}
+
+// Marine heatwave: Hobday et al. (2016), >=5 days above the 90th percentile.
+function renderHeatwave(p) {
+  const el = document.getElementById("mhw");
+  const h = p.heatwave;
+  el.hidden = !h;
+  if (!h) return;
+  const cat = h.category ? ` · ${t().mhwCategory[h.category]}` : "";
+  el.innerHTML = `<b>🌡️ ${t().mhwTitle}${cat}</b> ` +
+    t().mhwBody.replace("{day}", h.day)
+      .replace("{above}", h.above_normal_c == null ? "–" : h.above_normal_c.toFixed(1));
 }
 
 function factorValue(key, f, chl) {
@@ -300,11 +340,15 @@ async function renderYearChart() {
     const label = new Date(Date.UTC(year, m, 15)).toLocaleString(locale(), { month: "short" });
     months.push(`<text x="${chartX(i) + 4}" y="${H - 6}" class="axis">${label}</text>`);
   }
+  const hotBand = (cols.mhw || []).map((m, i) => (m
+    ? `<rect x="${chartX(i)}" y="${top}" width="${(right - left) / chartN + 0.5}" height="${bottom - top}" class="mhw-band"/>`
+    : "")).join("");
   const band = cols.o.map((o, i) => (o > 0
     ? `<rect x="${chartX(i)}" y="${bottom + 6}" width="${(right - left) / chartN + 0.5}" height="12" fill="${MUCILAGE_COLORS[OVERALL_LEVELS[o]]}"/>`
     : "")).join("");
 
   document.getElementById("chart").innerHTML = `
+    ${hotBand}
     ${grid.join("")}
     <text x="${left + 8}" y="${top + 18}" class="year-mark">${year} · ${point().name}</text>
     <line x1="${left}" x2="${right}" y1="${y(18)}" y2="${y(18)}" class="vibrio-line"/>
@@ -321,7 +365,8 @@ async function renderYearChart() {
   document.getElementById("chart-legend").innerHTML =
     `<span><i class="sw sst"></i>${t().chartSst}</span>` +
     `<span><i class="sw normal"></i>${t().chartNormal}</span>` +
-    `<span><i class="sw vib"></i>${t().chartVibrio}</span>`;
+    `<span><i class="sw vib"></i>${t().chartVibrio}</span>` +
+    `<span><i class="sw mhw"></i>${t().chartHeatwave}</span>`;
 }
 
 // Drag (mouse, pen or touch) anywhere on the chart to scrub through the year.

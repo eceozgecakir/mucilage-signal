@@ -89,6 +89,7 @@ button { font: inherit; cursor: pointer; }
 .sw.sst { border-color: var(--accent); }
 .sw.normal { border-color: var(--muted); border-top-style: dashed; }
 .sw.vib { border-color: #e76f51; border-top-style: dashed; }
+.sw.mhw { border: 0; height: 10px; background: #f4a261; opacity: 0.45; border-radius: 2px; vertical-align: -1px; }
 #chart { width: 100%; height: 170px; cursor: ew-resize; display: block; touch-action: none; user-select: none; }
 #chart .grid { stroke: var(--line); stroke-width: 1; }
 #chart .axis { fill: var(--muted); font-size: 12px; }
@@ -97,6 +98,7 @@ button { font: inherit; cursor: pointer; }
 #chart .normal-line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #chart .vibrio-line { stroke: #e76f51; stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
 #chart .band-bg { fill: var(--accent-soft); }
+#chart .mhw-band { fill: #f4a261; opacity: 0.22; }
 #chart .marker { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #chart .date-mark { fill: var(--ink); font-size: 12px; font-weight: 600; }
 
@@ -133,6 +135,11 @@ button { font: inherit; cursor: pointer; }
 .day { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
 .day i { width: 16px; height: 16px; border-radius: 50%; }
 .day b { color: var(--ink); font-size: 12px; }
+.day.hot b { color: #b5471f; font-weight: 700; }
+.day.hot::after { content: "🌡️"; font-size: 9px; line-height: 1; }
+.mhw { margin: 6px 0 0; padding: 7px 10px; border-radius: 8px; font-size: 12px;
+  background: #fdf0e3; color: #8a3a12; border-left: 3px solid #e76f51; }
+.mhw b { color: #7a2f0c; }
 .factors { list-style: none; margin: 0; padding: 0; }
 .factors li {
   display: grid; grid-template-columns: 16px 1fr auto auto; gap: 8px; align-items: center;

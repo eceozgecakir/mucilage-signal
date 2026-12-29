@@ -16,7 +16,19 @@ Built for [Hack The Cure 2026](https://hackthecure.world/), Environmental Develo
 2. It computes two risk scores per day:
    - **Mucilage Risk Index (0-100)**: SST anomaly vs. normal, calm-water days, rain run-off, season factor
    - **Vibrio risk**: based on SST in Marmara's brackish surface water
+   - **Marine heatwave status**: the standard Hobday et al. (2016) definition — 5+ days above
+     the 90th percentile of the normal for that day of year
 3. Results go to `data/risk.json`, which the web app reads.
+
+`scripts/heatwaves.py` builds the heatwave thresholds and the full 2000-2025 event list from the
+stored SST history. It needs no Copernicus login and no third-party packages:
+
+```bash
+python3 scripts/heatwaves.py   # -> data/sst_p90.json, data/heatwaves.json
+```
+
+Marmara-wide it finds 55 marine heatwaves since 2000, and heatwave days per year rising from
+**6 (2000-2004) to 92 (2021-2025)**. See [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ## Data sources
 

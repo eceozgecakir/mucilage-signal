@@ -123,3 +123,106 @@ def level(score):
     if score < 75:
         return "high"
     return "very_high"
+
+
+# --- Marine heatwaves -------------------------------------------------------
+# Hobday et al. (2016): a marine heatwave is at least 5 consecutive days warmer
+# than the 90th percentile of the normal for that day of year. Two events less
+# than 3 days apart count as one. Categories follow Hobday et al. (2018):
+# how many times the (90th percentile - normal) gap the day exceeds.
+MHW_MIN_DAYS = 5
+MHW_MAX_GAP = 2
+MHW_CATEGORIES = {1: "moderate", 2: "strong", 3: "severe", 4: "extreme"}
+
+
+def mhw_category(sst, normal, threshold):
+    """Category 1-4 for one day, or None if it is not above the threshold."""
+    gap = threshold - normal
+    if sst is None or gap <= 0 or sst <= threshold:
+        return None
+    return min(4, int((sst - normal) / gap))
+
+
+def find_heatwaves(days, sst_by_day, normal_by_day, threshold_by_day):
+    """Every marine heatwave over `days` (ISO dates, in order, no gaps).
+
+    Returns a list of events, oldest first:
+      {"start", "end", "days", "peak_date", "peak_c", "mean_c", "category"}
+    where peak_c / mean_c are °C above the normal, not absolute temperatures.
+    """
+    hot = [d for d in days
+           if sst_by_day.get(d) is not None and threshold_by_day.get(d) is not None
+           and sst_by_day[d] > threshold_by_day[d]]
+    hot = set(hot)
+
+    runs, run = [], []
+    for d in days:
+        if d in hot:
+            run.append(d)
+        else:
+            if len(run) >= MHW_MIN_DAYS:
+                runs.append(run)
+            run = []
+    if len(run) >= MHW_MIN_DAYS:
+        runs.append(run)
+
+    merged = []
+    for run in runs:
+        if merged and (date.fromisoformat(run[0])
+                       - date.fromisoformat(merged[-1][-1])).days - 1 <= MHW_MAX_GAP:
+            gap = window_between(merged[-1][-1], run[0])
+            merged[-1] = merged[-1] + gap + run
+        else:
+            merged.append(list(run))
+
+    events = []
+    for run in merged:
+        anoms = {d: sst_by_day[d] - normal_by_day[d] for d in run
+                 if sst_by_day.get(d) is not None and normal_by_day.get(d) is not None}
+        if not anoms:
+            continue
+        peak_date = max(anoms, key=anoms.get)
+        cats = [mhw_category(sst_by_day[d], normal_by_day[d], threshold_by_day[d])
+                for d in run if d in anoms and threshold_by_day.get(d) is not None]
+        cats = [c for c in cats if c]
+        events.append({
+            "start": run[0],
+            "end": run[-1],
+            "days": len(run),
+            "peak_date": peak_date,
+            "peak_c": round(anoms[peak_date], 2),
+            "mean_c": round(sum(anoms.values()) / len(anoms), 2),
+            "category": MHW_CATEGORIES[max(cats)] if cats else None,
+        })
+    return events
+
+
+def window_between(day_a, day_b):
+    """The ISO dates strictly between two days (the <=2 day gap inside an event)."""
+    a, b = date.fromisoformat(day_a), date.fromisoformat(day_b)
+    return [(a + timedelta(days=i)).isoformat() for i in range(1, (b - a).days)]
+
+
+def heatwave_now(today, days, sst_by_day, normal_by_day, threshold_by_day):
+    """Is a marine heatwave running on `today`? None if not.
+
+    Marine heatwaves raise Vibrio risk beyond the SST bands: the 2014 Nordic
+    heatwave produced 89 infections, and 2018 lifted northern Europe from a
+    median of 126 non-travel cases to 445 (see docs/RESEARCH.md).
+    """
+    past = [d for d in days if d <= today]
+    for event in reversed(find_heatwaves(past, sst_by_day, normal_by_day, threshold_by_day)):
+        # An event is "running" if it reaches today, or stopped within the joinable gap.
+        if (date.fromisoformat(today) - date.fromisoformat(event["end"])).days <= MHW_MAX_GAP:
+            return {
+                "start": event["start"],
+                "day": (date.fromisoformat(today) - date.fromisoformat(event["start"])).days + 1,
+                "above_normal_c": (round(sst_by_day[today] - normal_by_day[today], 2)
+                                   if sst_by_day.get(today) is not None else None),
+                "above_threshold_c": (round(sst_by_day[today] - threshold_by_day[today], 2)
+                                      if sst_by_day.get(today) is not None
+                                      and threshold_by_day.get(today) is not None else None),
+                "category": event["category"],
+            }
+        return None
+    return None

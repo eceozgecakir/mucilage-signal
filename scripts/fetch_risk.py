@@ -8,6 +8,7 @@ Data sources (free, no API key):
   - Open-Meteo Weather API -> wind, rain, air temperature
 SST is shifted by a per-point bias (data/om_bias.json) so it matches the Copernicus
 OSTIA normals in data/sst_climatology.json, both made by build_history.py.
+Marine heatwave thresholds come from data/sst_p90.json (made by heatwaves.py).
 """
 
 import json
@@ -19,7 +20,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from risk_model import mucilage_conditions, mucilage_index, vibrio_risk
+from risk_model import heatwave_now, mucilage_conditions, mucilage_index, vibrio_risk
 
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -97,6 +98,7 @@ def doy(day):
 def build():
     clim_all = json.loads((DATA_DIR / "sst_climatology.json").read_text())
     bias_all = json.loads((DATA_DIR / "om_bias.json").read_text())
+    p90_all = json.loads((DATA_DIR / "sst_p90.json").read_text())
     chl_path = DATA_DIR / "chl.json"  # monthly, refreshed by fetch_chl.py
     chl_all = json.loads(chl_path.read_text()) if chl_path.exists() else {"points": {}}
     today = date.today().isoformat()
@@ -105,10 +107,18 @@ def build():
     for p in POINTS:
         print(f"Fetching {p['name']}...")
         clim, bias = clim_all[p["id"]], bias_all[p["id"]]
+        p90 = p90_all[p["id"]]
         sst = {d: round(v - bias, 2) for d, v in fetch_sst(p).items()}
         anom = {d: round(v - clim[doy(d)], 2) for d, v in sst.items()}
         weather = fetch_weather(p)
         chl = chl_all["points"].get(p["id"])
+
+        # Marine heatwave status, from the observed past days only (not the forecast).
+        all_days = sorted(sst)
+        normal_by_day = {d: clim[doy(d)] for d in all_days}
+        thr_by_day = {d: p90[doy(d)] for d in all_days}
+        mhw = heatwave_now(today, all_days, sst, normal_by_day, thr_by_day)
+
         days = []
         for day in sorted(d for d in sst if d >= today):
             m = mucilage_index(day, sst, anom, weather)
@@ -116,6 +126,8 @@ def build():
                 "date": day,
                 "sst": sst[day],
                 "sst_normal": clim[doy(day)],
+                "sst_p90": p90[doy(day)],
+                "above_p90": sst[day] > p90[doy(day)],
                 "wind_max": weather.get(day, {}).get("wind_max"),
                 "rain": weather.get(day, {}).get("rain"),
                 "air_max": weather.get(day, {}).get("air_max"),
@@ -123,7 +135,7 @@ def build():
                 "mucilage_factors": m["factors"] if m else None,
                 "mucilage_conditions": mucilage_conditions(m["factors"], chl) if m else None,
             })
-        out["points"].append({**p, "chl": chl, "days": days})
+        out["points"].append({**p, "chl": chl, "heatwave": mhw, "days": days})
 
     path = DATA_DIR / "risk.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2))
@@ -136,5 +148,8 @@ if __name__ == "__main__":
     for p in result["points"]:
         t = p["days"][0] if p["days"] else {}
         c = t.get("mucilage_conditions") or {}
-        print(f"{p['name']:<16} SST {t.get('sst')}°C (normal {t.get('sst_normal')}) "
-              f"| mucilage conditions {c.get('overall')} {c.get('factors')} | vibrio {t.get('vibrio')}")
+        h = p.get("heatwave")
+        mhw = f"| HEATWAVE day {h['day']} ({h['category']})" if h else ""
+        print(f"{p['name']:<16} SST {t.get('sst')}°C (normal {t.get('sst_normal')}, "
+              f"90th pct {t.get('sst_p90')}) "
+              f"| mucilage conditions {c.get('overall')} | vibrio {t.get('vibrio')} {mhw}")
