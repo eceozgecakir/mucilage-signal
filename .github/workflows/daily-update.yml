@@ -62,7 +62,11 @@ jobs:
           fi
           dir="/${FTP_DIR#/}"
           dir="${dir%/}/"
-          curl --fail --silent --show-error --ssl --ftp-create-dirs \
+          # Hostinger's FTP certificate is issued for *.hstgr.io, not for our domain, so
+          # we connect to FTP_SERVER but check the certificate against a hstgr.io name.
+          tls_name="mucilage.hstgr.io"
+          curl --fail --silent --show-error --ssl-reqd --ftp-create-dirs \
+            --connect-to "$tls_name:21:$FTP_SERVER:21" \
             --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            -T data/risk.json "ftp://$FTP_SERVER$dir"risk.json
+            -T data/risk.json "ftp://$tls_name$dir"risk.json
           echo "Uploaded risk.json"
