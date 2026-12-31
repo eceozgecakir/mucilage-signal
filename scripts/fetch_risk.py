@@ -46,7 +46,7 @@ POINTS = [
 
 
 def get_json(url, params, retries=5):
-    """GET JSON, waiting and retrying when Open-Meteo rate-limits us (HTTP 429)."""
+    """GET JSON, retrying when Open-Meteo rate-limits us (HTTP 429) or the network fails."""
     query = urllib.parse.urlencode(params)
     for attempt in range(retries):
         try:
@@ -57,6 +57,11 @@ def get_json(url, params, retries=5):
                 raise
             print("  rate limited, waiting 65 s...")
             time.sleep(65)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == retries - 1:
+                raise
+            print(f"  network error ({e}), retrying in 20 s...")
+            time.sleep(20)
 
 
 def daily_mean(times, values):
