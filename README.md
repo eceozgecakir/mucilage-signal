@@ -10,6 +10,16 @@ for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Tü
 
 📚 **Evidence and our data findings:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
+## Screenshots
+
+| Marine heatwave, July 2024 (time machine) | Mucilage crisis, May 2021 (time machine) |
+|---|---|
+| ![Very high Vibrio risk and a marine heatwave banner at Tekirdağ on 20 July 2024](docs/screenshots/02-heatwave-july-2024.png) | ![Mucilage conditions layer at Gemlik on 10 May 2021](docs/screenshots/03-mucilage-may-2021.png) |
+| **Live view, today** | **Advice for every group** |
+| ![Live Vibrio map and cards for Kadıköy / Moda](docs/screenshots/01-live-today.png) | ![Full page with advice for swimmers, beaches, fishers and seafood lovers](docs/screenshots/04-full-page-advice.png) |
+| **About page: warning rules** | **Mobile** |
+| ![Tables of when Vibrio, heatwave and mucilage warnings are given](docs/screenshots/05-about-warning-rules.png) | <img src="docs/screenshots/06-mobile.png" alt="The app on a phone during the July 2024 heatwave" width="260"> |
+
 ## Hack The Cure 2026 registration
 
 | | |
@@ -147,5 +157,9 @@ python3 -m http.server 8000            # then open http://localhost:8000/web/
 ```
 
 Rebuilding the history needs `pip install -r requirements-history.txt` and a free Copernicus Marine account.
+
+## License
+
+[MIT](LICENSE) © 2026 Ece Özge Çakır. Data belong to their providers (Copernicus Marine Service, Open-Meteo / ECMWF, OpenStreetMap contributors) under their own licences.
 
 > ⚠️ Mucilage Signal is a student project for Hack The Cure 2026. It is not an official health warning. Follow local authorities.
