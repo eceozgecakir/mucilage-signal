@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A sea map pin sending signal waves above a warming sea with a thermometer">
+  <defs>
+    <radialGradient id="bg" cx="25%" cy="15%" r="95%"><stop offset="0" stop-color="#009bdf"/><stop offset=".6" stop-color="#243673"/><stop offset="1" stop-color="#0b1526"/></radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#087e8b"/><stop offset="1" stop-color="#0b3954"/></linearGradient>
+    <linearGradient id="temp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a9d8f"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#e76f51"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- sea -->
+  <path d="M0 270 C80 250 160 290 240 270 S400 250 480 270 S600 290 640 270 V400 H0 Z" fill="url(#sea)"/>
+  <path d="M0 300 C80 282 160 318 240 300 S400 282 480 300 S600 318 640 300" fill="none" stroke="#eef4fb" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 335 C80 318 160 352 240 335 S400 318 480 335 S600 352 640 335" fill="none" stroke="#eef4fb" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/>
+  <!-- mucilage patches -->
+  <ellipse cx="150" cy="318" rx="46" ry="9" fill="#e9c46a" opacity=".55"/>
+  <ellipse cx="470" cy="352" rx="60" ry="10" fill="#e9c46a" opacity=".45"/>
+  <!-- signal waves -->
+  <g fill="none" stroke="#eef4fb" stroke-linecap="round" stroke-width="7">
+    <path d="M262 112 A70 70 0 0 1 378 112" opacity=".9"/>
+    <path d="M236 88 A105 105 0 0 1 404 88" opacity=".6"/>
+    <path d="M210 64 A140 140 0 0 1 430 64" opacity=".35"/>
+  </g>
+  <!-- map pin -->
+  <path d="M320 262 C290 222 268 196 268 166 A52 52 0 0 1 372 166 C372 196 350 222 320 262 Z" fill="#e76f51"/>
+  <circle cx="320" cy="166" r="22" fill="#fff"/>
+  <!-- thermometer -->
+  <g transform="translate(520 92)">
+    <rect x="-14" y="0" width="28" height="140" rx="14" fill="#eef4fb"/>
+    <rect x="-7" y="40" width="14" height="100" rx="7" fill="url(#temp)"/>
+    <circle cx="0" cy="150" r="24" fill="#eef4fb"/>
+    <circle cx="0" cy="150" r="16" fill="#e76f51"/>
+  </g>
+</svg>
