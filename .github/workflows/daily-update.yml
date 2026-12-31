@@ -1,0 +1,68 @@
+# Every morning: fetch today's Marmara data, save data/risk.json in the repo
+# and upload it to the live site (eceozgecakir.com/HackTheCure/mucilage-signal/data/).
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER     Hostinger FTP host, e.g. ftp.eceozgecakir.com
+#   FTP_USERNAME   FTP user
+#   FTP_PASSWORD   FTP password
+#   FTP_DIR        folder of risk.json as the FTP user sees it, e.g. / or
+#                  /public_html/HackTheCure/mucilage-signal/data/
+# Without them the workflow still updates the repo and skips the upload.
+
+name: Daily data update
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 04:00 UTC = 07:00 in Türkiye
+  workflow_dispatch:        # "Run workflow" button for a manual update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch today's data
+        run: python3 scripts/fetch_risk.py
+
+      - name: Commit data/risk.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/risk.json
+          if git diff --cached --quiet; then
+            echo "No change in risk.json"
+          else
+            git commit -m "Daily data update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload risk.json to the website
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "FTP secrets not set, skipping upload"
+            exit 0
+          fi
+          dir="/${FTP_DIR#/}"
+          dir="${dir%/}/"
+          curl --fail --silent --show-error --ssl --ftp-create-dirs \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            -T data/risk.json "ftp://$FTP_SERVER$dir"risk.json
+          echo "Uploaded risk.json"

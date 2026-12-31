@@ -449,7 +449,7 @@ document.getElementById("year-select").onchange = e => { stopPlay(); goToYear(e.
 document.getElementById("year-prev").onclick = () => goToYear(+state.histDate.slice(0, 4) - 1);
 document.getElementById("year-next").onclick = () => goToYear(+state.histDate.slice(0, 4) + 1);
 
-fetch(DATA_URL)
+fetch(DATA_URL, { cache: "no-cache" })  // updated daily, so always check for a newer copy
   .then(r => r.json())
   .then(data => { state.live = state.data = data; render(); })
   .catch(err => {
