@@ -37,6 +37,20 @@ All code in this repository was written during the hacking period (first commit:
 
 ## 1 · Purpose
 
+### My motivation
+
+The Sea of Marmara is not a faraway sea for me. It lies entirely within my country, Türkiye, and
+my school is in Istanbul, on its shores. That is why the problems of this sea worry me
+personally: the water is getting warmer, the 2021 mucilage crisis showed how quickly it can
+fall ill, and the people who swim in it, fish in it and eat its seafood rarely know when the
+risks are rising.
+
+I wanted to turn that worry into something useful. My goal with Mucilage Signal is to give the
+people around the Marmara (my classmates, swimmers, fishers, beach staff and families who love
+seafood) a simple, free way to see these hidden health risks and know what to do about them.
+
+### What the project does
+
 The Sea of Marmara is warming fast. Our analysis of satellite data shows **+0.54 °C per decade**
 since 2000, and the number of days above 24 °C has risen from about 38 to 60 a year. In 2021 the
 sea was covered by **mucilage**, and warm water also lets **Vibrio** bacteria grow, which cause
