@@ -1,46 +1,148 @@
 # Mucilage Signal 🌊
 
-**An early-warning system for sea lovers on the Sea of Marmara.**
+**Sea of Marmara health signals, for sea lovers.**
 
-Warming seas are fuelling marine mucilage ("sea snot") outbreaks and *Vibrio* bacteria.
-Mucilage Signal turns free ocean and weather data into daily, personal health warnings
-for swimmers, beaches, fishers and seafood consumers around the Sea of Marmara, Türkiye.
-
-Built for [Hack The Cure 2026](https://hackthecure.world/), Environmental Development track.
+Warming seas are fuelling marine mucilage ("sea snot") and *Vibrio* bacteria.
+Mucilage Signal turns free satellite, ocean and weather data into daily health information
+for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Türkiye.
 
 📚 **Evidence and our data findings:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
+## Hack The Cure 2026 registration
+
+| | |
+|---|---|
+| Event | [Hack The Cure 2026](https://hackthecure.world/) |
+| Team | **Sea Lovers** |
+| Track | Environmental Development |
+| Crew | 1 member: Ece Özge Çakır ([@eceozgecakir](https://github.com/eceozgecakir) on GitHub) |
+| Hacking period | Dec 27, 2026 to Jan 2, 2027 |
+| Submission | Devpost, by Jan 2, 2027, 11:59 PM EST (pitch video + this repository) |
+| Status | ✅ Registered |
+
+All code in this repository was written during the hacking period (first commit: Dec 27, 2026).
+
+## 1 · Purpose
+
+The Sea of Marmara is warming fast. Our analysis of satellite data shows **+0.54 °C per decade**
+since 2000, and the number of days above 24 °C has risen from about 38 to 60 a year. In 2021 the
+sea was covered by **mucilage**, and warm water also lets **Vibrio** bacteria grow, which cause
+wound infections and illness from raw shellfish.
+
+These health risks build up quietly, long before anyone sees a doctor. Mucilage Signal makes them
+**easy to see and easy to avoid**:
+
+- a daily **Vibrio risk** map with a 7-day outlook for 11 points around the Marmara,
+- a **mucilage conditions card** that shows which known drivers are present (information, not a forecast),
+- **marine heatwave** alerts using the international standard definition,
+- simple advice for **swimmers, beaches and municipalities, fishers and seafood lovers**,
+- a **time machine** to replay every day since 2000, including the 2021 mucilage crisis
+  (drag the year chart or press ▶ to play),
+- English and Turkish interface, and an About page (`web/about.html`) with all of the information below.
+
+## 2 · Terminology
+
+| Term | Meaning |
+|---|---|
+| **Mucilage ("sea snot")** | A slimy, gel-like mass of organic matter released by microscopic algae (phytoplankton), especially when the water is warm, calm and rich in nutrients from wastewater. It covers the surface and seabed, suffocates marine life, clogs fishing nets and can carry bacteria. |
+| **Vibrio** | Bacteria that live naturally in warm, slightly salty water. Some species (*V. vulnificus*, *V. parahaemolyticus*) infect open wounds or cause stomach illness from raw or undercooked shellfish. They multiply quickly above 18 °C. |
+| **SST (sea surface temperature)** | The temperature of the top layer of the sea, measured from satellites. The main input of the Vibrio risk. |
+| **Normal (climatology)** | The average SST for the same day of the year over 2000–2020. |
+| **Anomaly** | Measured value minus the normal, in °C. We use the last 7 days ("this week") and the last 90 days ("warm-season build-up"). |
+| **Salinity (PSU)** | How salty the water is. The Marmara surface is about 22 PSU, below the 26 PSU limit where Vibrio thrives, so temperature decides the risk. |
+| **Chlorophyll (chl-a)** | The green pigment of phytoplankton, measured from satellites by ocean colour. Each month is compared with its 1998–2020 normal: "1.5× normal" means 50% more algae than usual. |
+| **Phytoplankton** | Microscopic algae floating in the sea. When they grow too much (a bloom), they can produce mucilage. |
+| **Calm water** | Days when the strongest wind stays below 15 km/h. Calm, layered water lets mucilage form and stay. |
+| **Run-off** | Rain that washes wastewater, fertilisers and other nutrients from land into the sea. We count the total rain of the last 14 days. |
+| **Marine heatwave** | At least 5 days in a row warmer than the 90th percentile of the normal for that day, i.e. the warmest 10% of days in 2000–2020 (Hobday et al. 2016). Categories: moderate, strong, severe, extreme (Hobday et al. 2018). |
+| **90th percentile threshold** | The temperature that only 10% of past days (for that time of year) exceeded. The line a marine heatwave must cross. |
+| **Mucilage conditions card** | Our checklist of five known mucilage drivers, each *Present*, *Slight* or *Not present*. It informs; it does not predict. |
+| **Backtest** | Testing a method on past years. Our 26-year backtest showed that temperature, wind and rain alone cannot predict mucilage outbreaks; the missing piece is wastewater nutrient data. That is why the mucilage card gives information rather than a forecast. |
+| **Time machine** | The history mode of the app. It replays any day from 1 Jan 2000 to 30 Jun 2026 with the same rules as the live mode. |
+
+## 3 · Data sources and references
+
+| Data set | Used for | URL |
+|---|---|---|
+| Copernicus Marine · OSTIA Global SST L4 Reprocessed (`SST_GLO_SST_L4_REP_OBSERVATIONS_010_011`) | Daily sea temperature 2000–2026, normals, heatwave thresholds, time machine | https://data.marine.copernicus.eu/product/SST_GLO_SST_L4_REP_OBSERVATIONS_010_011/description |
+| Copernicus Marine · Global Ocean Colour, Plankton L4 Multi-year (`OCEANCOLOUR_GLO_BGC_L4_MY_009_104`) | Monthly satellite chlorophyll and its 1998–2020 normal | https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_MY_009_104/description |
+| Open-Meteo Marine Weather API | Live sea temperature, last 3 months and 7-day forecast | https://open-meteo.com/en/docs/marine-weather-api |
+| Open-Meteo Weather Forecast API | Live wind, rain and air temperature | https://open-meteo.com/en/docs |
+| Open-Meteo Historical Weather API (ECMWF ERA5) | Past wind and rain 2000–2026 for the time machine and backtest | https://open-meteo.com/en/docs/historical-weather-api |
+| ECDC Vibrio Map Viewer | Vibrio suitability rule (SST ≥ 18 °C, salinity < 26 PSU) | https://geoportal.ecdc.europa.eu/vibriomapviewer/ |
+| OpenStreetMap | Base map tiles | https://www.openstreetmap.org/copyright |
+
+Scientific references for the rules:
+
+- Baker-Austin C. et al. (2013). Emerging Vibrio risk at high latitudes in response to ocean warming. *Nature Climate Change* 3, 73–77. https://doi.org/10.1038/nclimate1628
+- Semenza J. C. et al. (2017). Environmental suitability of Vibrio infections in a warming climate: an early warning system. *Environmental Health Perspectives* 125(10). https://doi.org/10.1289/EHP2198
+- Hobday A. J. et al. (2016). A hierarchical approach to defining marine heatwaves. *Progress in Oceanography* 141, 227–238. https://doi.org/10.1016/j.pocean.2015.12.014
+- Hobday A. J. et al. (2018). Categorizing and naming marine heatwaves. *Oceanography* 31(2). https://doi.org/10.5670/oceanog.2018.205
+- Full evidence document with the mucilage and health literature: [docs/RESEARCH.md](docs/RESEARCH.md)
+
+## 4 · When are warnings given?
+
+### Vibrio risk (from sea temperature)
+
+| Sea temperature | Level | What the app says |
+|---|---|---|
+| < 18 °C | 🟢 Low | Enjoy the sea; cook shellfish as usual. |
+| 18–20 °C | 🟡 Moderate | No swimming with open cuts; avoid raw shellfish; gloves for fishers; signs on beaches. |
+| 20–24 °C | 🟠 High | Risk groups (open wounds, liver disease, diabetes, weak immunity) stay out of the water; see a doctor if a wound gets red or swollen; beaches put up warnings and brief first-aid staff. |
+| ≥ 24 °C | 🔴 Very high | Same advice as High. |
+
+The 18 °C line comes from ECDC; the bands above it are our own, since Vibrio multiplies faster in warmer water.
+
+### Marine heatwave
+
+| Condition | What the app shows |
+|---|---|
+| SST above the 90th-percentile threshold for ≥ 5 days in a row | 🌡️ Orange heatwave banner on the Vibrio card, with the day count, °C above normal and category |
+
+### Mucilage conditions card (information, not a forecast)
+
+| Driver | Slight (1 point) | Present (2 points) |
+|---|---|---|
+| Sea warmer than normal (last 7 days) | ≥ +0.5 °C | ≥ +1.0 °C |
+| Warm-season build-up (last 90 days) | ≥ +0.5 °C | ≥ +1.0 °C |
+| Calm water (days with max wind < 15 km/h, of 7) | ≥ 3 | ≥ 5 |
+| Rain run-off (last 14 days) | ≥ 20 mm | ≥ 40 mm |
+| Chlorophyll (vs. monthly normal) | ≥ 1.2× | ≥ 1.5× |
+
+| Total points | Card shows | Advice |
+|---|---|---|
+| 0–2, or cold water (SST < 11 °C) | 🟢 Few drivers | No mucilage advice shown. |
+| 3–5 | 🟡 Some drivers | Watch for foam or gel; beaches check the shoreline daily; fishers watch their nets. |
+| ≥ 6 | 🔴 Many drivers | Avoid water with visible mucilage; plan clean-up; avoid shellfish from affected areas. |
+
+## Key findings
+
+- Marmara SST warmed by **+0.54 °C per decade** (2000–2025); days ≥ 24 °C rose from 38 to 60 a year.
+- **55 marine heatwaves** since 2000; heatwave days per year rose from **6 (2000–2004) to 92 (2021–2025)**.
+- Temperature, wind and rain do not predict mucilage on their own (2021 ranked 13th of 27 years
+  in our backtest), so mucilage is shown as conditions, not a forecast.
+
 ## How it works
 
-1. `scripts/fetch_risk.py` pulls sea surface temperature, wind and rain for 11 coastal points.
-2. It computes two risk scores per day:
-   - **Mucilage Risk Index (0-100)**: SST anomaly vs. normal, calm-water days, rain run-off, season factor
-   - **Vibrio risk**: based on SST in Marmara's brackish surface water
-   - **Marine heatwave status**: the standard Hobday et al. (2016) definition — 5+ days above
-     the 90th percentile of the normal for that day of year
-3. Results go to `data/risk.json`, which the web app reads.
+| Script | What it does | Output |
+|---|---|---|
+| `scripts/fetch_risk.py` | Daily: SST, wind and rain for 11 coastal points from Open-Meteo, bias-corrected against OSTIA | `data/risk.json` |
+| `scripts/risk_model.py` | Shared formulas: Vibrio bands, mucilage conditions, marine heatwaves | – |
+| `scripts/build_history.py` | OSTIA SST 2000–2026, normals, Open-Meteo bias, backtest (needs a free Copernicus account) | `data/sst_history.json`, `sst_climatology.json`, `om_bias.json`, `backtest.json` |
+| `scripts/fetch_chl.py` | Monthly satellite chlorophyll and its normal (Copernicus) | `data/chl.json`, `chl_history.json` |
+| `scripts/heatwaves.py` | Heatwave thresholds and every event since 2000 | `data/sst_p90.json`, `heatwaves.json` |
+| `scripts/build_timeline.py` | One file per year for the time machine | `data/history/<year>.json` |
+| `scripts/climate_stats.py`, `evaluate_backtest.py` | Warming trends and backtest ranking | `data/climate_stats.json`, `backtest_summary.json` |
 
-`scripts/heatwaves.py` builds the heatwave thresholds and the full 2000-2025 event list from the
-stored SST history. It needs no Copernicus login and no third-party packages:
-
-```bash
-python3 scripts/heatwaves.py   # -> data/sst_p90.json, data/heatwaves.json
-```
-
-Marmara-wide it finds 55 marine heatwaves since 2000, and heatwave days per year rising from
-**6 (2000-2004) to 92 (2021-2025)**. See [docs/RESEARCH.md](docs/RESEARCH.md).
-
-## Data sources
-
-- [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api): sea surface temperature
-- [Open-Meteo Weather API](https://open-meteo.com/en/docs): wind, precipitation, air temperature
+The web app (`web/`) is plain HTML, CSS and JavaScript with Leaflet. It reads the JSON files in `data/`.
 
 ## Run locally
 
 ```bash
-python3 scripts/fetch_risk.py
+python3 scripts/fetch_risk.py          # refresh today's data (Python 3.9+, no packages needed)
+python3 -m http.server 8000            # then open http://localhost:8000/web/
 ```
 
-No dependencies needed (Python 3.9+ standard library).
+Rebuilding the history needs `pip install -r requirements-history.txt` and a free Copernicus Marine account.
 
-> ⚠️ Risk scores are an experimental, literature-based index, not an official health advisory.
+> ⚠️ Mucilage Signal is a student project for Hack The Cure 2026. It is not an official health warning. Follow local authorities.
