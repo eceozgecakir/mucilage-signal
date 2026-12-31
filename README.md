@@ -172,6 +172,30 @@ python3 -m http.server 8000            # then open http://localhost:8000/web/
 
 Rebuilding the history needs `pip install -r requirements-history.txt` and a free Copernicus Marine account.
 
+## Future work: from the Marmara to every inland sea at risk
+
+Mucilage is not only a Marmara problem. It has been recorded in the Adriatic, Tyrrhenian and
+Aegean seas, and warming is spreading Vibrio-friendly water along coasts such as the Baltic
+(see [docs/RESEARCH.md](docs/RESEARCH.md)). Enclosed and semi-enclosed seas share the same weak
+points: slow water exchange, warming that is faster than the open ocean, and wastewater from
+crowded coasts.
+
+Mucilage Signal can grow into a tool for all of these seas, because its building blocks are
+already global:
+
+- **Global data:** OSTIA sea temperature, Copernicus ocean colour chlorophyll, Open-Meteo and
+  ERA5 weather all cover the whole planet, at no cost.
+- **Standard rules:** the ECDC Vibrio rule and the Hobday marine heatwave definition are
+  international, so they work the same way on any coast.
+- **Simple setup:** a new sea mainly needs its own list of coastal points; the scripts then build
+  its normals, heatwave thresholds and time machine automatically.
+
+To make this work, each sea would need a few local adjustments: adding real salinity data where
+the water is saltier than the Marmara (the Vibrio rule needs salinity below 26 PSU), checking the
+mucilage driver thresholds against that sea's own history, and translating the advice into local
+languages. Adding wastewater and nutrient data, the piece our backtest showed is missing, would
+make the mucilage card stronger everywhere.
+
 ## License
 
 [MIT](LICENSE) © 2026 Ece Özge Çakır. Data belong to their providers (Copernicus Marine Service, Open-Meteo / ECMWF, OpenStreetMap contributors) under their own licences.
