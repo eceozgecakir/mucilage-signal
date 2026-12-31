@@ -6,6 +6,8 @@ Warming seas are fuelling marine mucilage ("sea snot") and *Vibrio* bacteria.
 Mucilage Signal turns free satellite, ocean and weather data into daily health information
 for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Türkiye.
 
+🌐 **Live app:** https://eceozgecakir.com/HackTheCure/mucilage-signal/
+
 📚 **Evidence and our data findings:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
 ## Hack The Cure 2026 registration
@@ -18,6 +20,7 @@ for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Tü
 | Crew | 1 member: Ece Özge Çakır ([@eceozgecakir](https://github.com/eceozgecakir) on GitHub) |
 | Hacking period | Dec 27, 2026 to Jan 2, 2027 |
 | Submission | Devpost, by Jan 2, 2027, 11:59 PM EST (pitch video + this repository) |
+| Live app | https://eceozgecakir.com/HackTheCure/mucilage-signal/ |
 | Status | ✅ Registered |
 
 All code in this repository was written during the hacking period (first commit: Dec 27, 2026).

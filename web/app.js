@@ -13,7 +13,7 @@ const FACTOR_ORDER = ["warm_week", "warm_season", "calm_water", "runoff", "chlor
 const STATUS_FROM_CODE = { 0: "off", 1: "watch", 2: "on", "-": null };
 
 const state = {
-  lang: localGet("lang") || (navigator.language.startsWith("tr") ? "tr" : "en"),
+  lang: localGet("lang") || "en",
   layer: "vibrio",
   mode: "live",
   histDate: "2021-05-10",

@@ -1,4 +1,4 @@
-"""Package the web app for upload to eceozgecakir.com/mucilage-signal/.
+"""Package the web app for upload to eceozgecakir.com/HackTheCure/mucilage-signal/.
 
 In the repo the app lives in web/ and reads ../data/. On the website it sits in one
 folder, so this copies the web files to the folder root, puts only the data the app

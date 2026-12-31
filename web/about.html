@@ -290,7 +290,7 @@
         document.title = (lang === "tr" ? "Hakkında" : "About") + " · Mucilage Signal";
       }
       document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { set(b.dataset.lang); apply(b.dataset.lang); });
-      apply(get() || (navigator.language.startsWith("tr") ? "tr" : "en"));
+      apply(get() || "en");
     })();
   </script>
 </body>
