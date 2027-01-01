@@ -32,6 +32,7 @@ const I18N = {
     whatIsVibrio: "What is Vibrio?",
     vibrioExplain: "Vibrio are bacteria that grow in warm, slightly salty water. They can infect open wounds and cause illness from raw shellfish. Water is suitable for Vibrio above 18 °C with salinity under 26 PSU (ECDC). The Marmara surface is about 22 PSU, so the sea temperature decides the risk.",
     sources: "Data: Copernicus Marine Service (OSTIA SST, ocean colour chlorophyll), Open-Meteo marine and weather forecasts. Vibrio thresholds: ECDC Vibrio Map Viewer.",
+    video: "🎬 Watch the 3-minute pitch video",
     disclaimer: "Mucilage Signal is a student project for Hack The Cure 2026. It is not an official health warning. Follow local authorities.",
     vibrioAdvice: {
       swimmer: {
@@ -127,6 +128,7 @@ const I18N = {
     whatIsVibrio: "Vibrio nedir?",
     vibrioExplain: "Vibrio, sıcak ve az tuzlu suda çoğalan bir bakteridir. Açık yaralara bulaşabilir, çiğ kabuklu deniz ürünleriyle hastalık yapabilir. Su 18 °C'nin üstünde ve tuzluluk 26 PSU'nun altındaysa Vibrio için uygundur (ECDC). Marmara'nın yüzeyi yaklaşık 22 PSU olduğu için riski deniz sıcaklığı belirler.",
     sources: "Veri: Copernicus Marine Service (OSTIA deniz sıcaklığı, uydu klorofil), Open-Meteo deniz ve hava tahminleri. Vibrio eşikleri: ECDC Vibrio Map Viewer.",
+    video: "🎬 3 dakikalık tanıtım videosunu izleyin",
     disclaimer: "Mucilage Signal, Hack The Cure 2026 için hazırlanmış bir öğrenci projesidir. Resmi bir sağlık uyarısı değildir. Yerel yetkilileri takip edin.",
     vibrioAdvice: {
       swimmer: {

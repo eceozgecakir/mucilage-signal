@@ -8,6 +8,10 @@ for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Tü
 
 🌐 **Live app:** https://eceozgecakir.com/HackTheCure/mucilage-signal/
 
+🎬 **Pitch video (3:25):** https://youtu.be/TnuPzPRB1sg
+
+[![Mucilage Signal pitch video on YouTube](https://img.youtube.com/vi/TnuPzPRB1sg/maxresdefault.jpg)](https://youtu.be/TnuPzPRB1sg)
+
 📚 **Evidence and our data findings:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
 ## Screenshots
@@ -31,6 +35,7 @@ for swimmers, beaches, fishers and seafood lovers around the Sea of Marmara, Tü
 | Hacking period | Dec 27, 2026 to Jan 2, 2027 |
 | Submission | Devpost, by Jan 2, 2027, 11:59 PM EST (pitch video + this repository) |
 | Live app | https://eceozgecakir.com/HackTheCure/mucilage-signal/ |
+| Pitch video | https://youtu.be/TnuPzPRB1sg |
 | Status | ✅ Registered |
 
 All code in this repository was written during the hacking period (first commit: Dec 27, 2026).
