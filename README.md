@@ -99,13 +99,42 @@ These health risks build up quietly, long before anyone sees a doctor. Mucilage 
 | ECDC Vibrio Map Viewer | Vibrio suitability rule (SST ≥ 18 °C, salinity < 26 PSU) | https://geoportal.ecdc.europa.eu/vibriomapviewer/ |
 | OpenStreetMap | Base map tiles | https://www.openstreetmap.org/copyright |
 
-Scientific references for the rules:
+### Academic references
+
+**Mucilage**
+
+- Danovaro R. et al. (2009). Climate change and the potential spreading of marine mucilage and microbial pathogens in the Mediterranean Sea. *PLOS ONE* 4(9), e7006. https://doi.org/10.1371/journal.pone.0007006
+- Precali R. et al. (2005). Mucilaginous aggregates in the northern Adriatic in the period 1999–2002: typology and distribution. *Science of the Total Environment* 353(1–3), 10–23. https://doi.org/10.1016/j.scitotenv.2005.09.066
+- Savun-Hekimoğlu B. & Gazioğlu C. (2021). Mucilage problem in the semi-enclosed seas: recent outbreak in the Sea of Marmara. *International Journal of Environment and Geoinformatics* 8(4), 402–413. https://doi.org/10.30897/ijegeo.955739
+- Bakis E. et al. (2025). A hybrid deep learning framework combining transformer and logistic regression models for automatic marine mucilage detection using Sentinel-1 SAR data. *PLOS ONE* 20, e0330721. https://doi.org/10.1371/journal.pone.0330721
+
+**Health effects in the Sea of Marmara**
+
+- Yibar A. et al. (2025). Integrated assessment of mucilage impact on human health using the One Health approach: prevalence and antimicrobial resistance profiles of Escherichia coli and Clostridium perfringens in the Marmara Sea, Türkiye. *Heliyon* 11, e42103. https://doi.org/10.1016/j.heliyon.2025.e42103
+- Üçok D. et al. (2025). Microbial seafood safety assessment following a marine mucilage disaster in the Sea of Marmara. *Environmental Microbiology Reports* 17, e70050. https://doi.org/10.1111/1758-2229.70050
+- Yibar A. et al. (2025). Genomic insight into Vibrio isolates from fresh raw mussels and ready-to-eat stuffed mussels. *Pathogens* 14, 52. https://doi.org/10.3390/pathogens14010052
+
+**Vibrio and ocean warming**
 
 - Baker-Austin C. et al. (2013). Emerging Vibrio risk at high latitudes in response to ocean warming. *Nature Climate Change* 3, 73–77. https://doi.org/10.1038/nclimate1628
-- Semenza J. C. et al. (2017). Environmental suitability of Vibrio infections in a warming climate: an early warning system. *Environmental Health Perspectives* 125(10). https://doi.org/10.1289/EHP2198
+- Vezzulli L. et al. (2016). Climate influence on Vibrio and associated human diseases during the past half-century in the coastal North Atlantic. *PNAS* 113(34). https://doi.org/10.1073/pnas.1609157113
+- Baker-Austin C. et al. (2017). Non-cholera vibrios: the microbial barometer of climate change. *Trends in Microbiology* 25(1), 76–84. https://doi.org/10.1016/j.tim.2016.09.008
+- Semenza J. C. et al. (2017). Environmental suitability of Vibrio infections in a warming climate: an early warning system. *Environmental Health Perspectives* 125(10), 107004. https://doi.org/10.1289/EHP2198
+- Baker-Austin C. et al. (2018). Vibrio spp. infections. *Nature Reviews Disease Primers* 4, 8. https://doi.org/10.1038/s41572-018-0005-8
+
+**Marine heatwaves**
+
 - Hobday A. J. et al. (2016). A hierarchical approach to defining marine heatwaves. *Progress in Oceanography* 141, 227–238. https://doi.org/10.1016/j.pocean.2015.12.014
 - Hobday A. J. et al. (2018). Categorizing and naming marine heatwaves. *Oceanography* 31(2). https://doi.org/10.5670/oceanog.2018.205
-- Full evidence document with the mucilage and health literature: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Oliver E. C. J. et al. (2018). Longer and more frequent marine heatwaves over the past century. *Nature Communications* 9, 1324. https://doi.org/10.1038/s41467-018-03732-9
+- Garrabou J. et al. (2022). Marine heatwaves drive recurrent mass mortalities in the Mediterranean Sea. *Global Change Biology* 28(19), 5708–5725. https://doi.org/10.1111/gcb.16301
+
+**Data sets**
+
+- Good S. et al. (2020). The current configuration of the OSTIA system for operational production of foundation sea surface temperature and ice concentration analyses. *Remote Sensing* 12(4), 720. https://doi.org/10.3390/rs12040720
+- Hersbach H. et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society* 146(730), 1999–2049. https://doi.org/10.1002/qj.3803
+
+Full evidence document with the mucilage and health literature: [docs/RESEARCH.md](docs/RESEARCH.md)
 
 ## 4 · When are warnings given?
 

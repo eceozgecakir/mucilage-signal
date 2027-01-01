@@ -212,6 +212,9 @@ a.brand { color: inherit; text-decoration: none; }
 .rules td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lvl { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .refs li { font-size: 13px; }
+.refs a { word-break: break-all; }
+.about .ref-group { font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+.refs-more { font-size: 13px; margin-top: 12px; }
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
